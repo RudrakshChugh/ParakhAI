@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
-const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API = import.meta.env.VITE_API_URL || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://127.0.0.1:8000' : '')
 const samples = ['Kab se dard ho raha hai?', 'Dard pet mein kahan zyada hai?', 'Bukhar hai kya?', 'Chalne se dard badhta hai?']
 
 function App() {

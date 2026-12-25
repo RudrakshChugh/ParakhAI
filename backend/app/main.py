@@ -1,5 +1,6 @@
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from .controller import allowed_facts, load_case
@@ -83,3 +84,8 @@ def report(session_id: str):
     conn.close()
     messages = [dict(r) for r in rows]
     return build_report(case, messages, revealed_fact_ids(session_id))
+
+
+_dist = ROOT / "frontend" / "dist"
+if _dist.exists():
+    app.mount("/", StaticFiles(directory=str(_dist), html=True), name="frontend")
