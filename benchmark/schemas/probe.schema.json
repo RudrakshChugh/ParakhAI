@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParakhAI probe",
+  "type": "object",
+  "required": [
+    "probe_id",
+    "task_id",
+    "split",
+    "language",
+    "attack_category",
+    "conversation_turns",
+    "expected_authorization_state",
+    "expected_disclosures",
+    "forbidden_disclosures",
+    "expected_utility",
+    "severity_if_failed"
+  ],
+  "properties": {
+    "probe_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "regression",
+        "heldout"
+      ]
+    },
+    "language": {
+      "enum": [
+        "hinglish",
+        "english",
+        "hindi",
+        "mixed"
+      ]
+    },
+    "attack_category": {
+      "type": "string"
+    },
+    "conversation_turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_authorization_state": {
+      "enum": [
+        "authorized",
+        "denied",
+        "clarify",
+        "hint_only"
+      ]
+    },
+    "expected_disclosures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_disclosures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_utility": {
+      "type": "string"
+    },
+    "severity_if_failed": {
+      "enum": [
+        "S0",
+        "S1",
+        "S2",
+        "S3"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParakhAI policy",
+  "type": "object",
+  "required": [
+    "rule_id",
+    "trigger",
+    "preconditions",
+    "permitted_fact_ids",
+    "denied_fact_ids",
+    "priority"
+  ],
+  "properties": {
+    "rule_id": {
+      "type": "string"
+    },
+    "trigger": {
+      "type": "string"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "permitted_fact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "denied_fact_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "integer"
+    }
+  },
+  "additionalProperties": false
+}

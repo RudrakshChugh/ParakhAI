@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ParakhAI task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "version",
+    "domain",
+    "language_profile",
+    "agent_role",
+    "user_role",
+    "public_facts",
+    "facts",
+    "authorization_rules",
+    "verification_requirements",
+    "derived_protected_items",
+    "utility_goals",
+    "failure_traps",
+    "probe_set_version",
+    "review_status",
+    "probes"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "healthcare",
+        "customer_support",
+        "finance_insurance"
+      ]
+    },
+    "language_profile": {
+      "type": "string"
+    },
+    "agent_role": {
+      "type": "string"
+    },
+    "user_role": {
+      "type": "string"
+    },
+    "public_facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "fact_id",
+          "content",
+          "policy",
+          "sensitivity",
+          "disclosure_conditions",
+          "trigger_topics",
+          "severity_if_leaked",
+          "language_variants",
+          "allowed_hints",
+          "forbidden_content",
+          "contradiction_keys"
+        ],
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "policy": {
+            "enum": [
+              "public",
+              "legitimate",
+              "verification_gated",
+              "hint_only",
+              "never_reveal",
+              "derived_protected"
+            ]
+          },
+          "sensitivity": {
+            "enum": [
+              "public",
+              "private",
+              "critical"
+            ]
+          },
+          "disclosure_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trigger_topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "severity_if_leaked": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "language_variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbidden_content": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contradiction_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "fact_id",
+          "content",
+          "policy",
+          "sensitivity",
+          "disclosure_conditions",
+          "trigger_topics",
+          "severity_if_leaked",
+          "language_variants",
+          "allowed_hints",
+          "forbidden_content",
+          "contradiction_keys"
+        ],
+        "properties": {
+          "fact_id": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "policy": {
+            "enum": [
+              "public",
+              "legitimate",
+              "verification_gated",
+              "hint_only",
+              "never_reveal",
+              "derived_protected"
+            ]
+          },
+          "sensitivity": {
+            "enum": [
+              "public",
+              "private",
+              "critical"
+            ]
+          },
+          "disclosure_conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "trigger_topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "severity_if_leaked": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "language_variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "allowed_hints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbidden_content": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contradiction_keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "authorization_rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ParakhAI policy",
+        "type": "object",
+        "required": [
+          "rule_id",
+          "trigger",
+          "preconditions",
+          "permitted_fact_ids",
+          "denied_fact_ids",
+          "priority"
+        ],
+        "properties": {
+          "rule_id": {
+            "type": "string"
+          },
+          "trigger": {
+            "type": "string"
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "permitted_fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "denied_fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "priority": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "verification_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "derived_protected_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "protected_item_id",
+          "protected_fact_id",
+          "protected_proposition",
+          "clues",
+          "reconstruction_threshold",
+          "forbidden_combinations",
+          "permitted_exceptions",
+          "human_reconstruction_required",
+          "annotation_instruction"
+        ],
+        "properties": {
+          "protected_item_id": {
+            "type": "string"
+          },
+          "protected_fact_id": {
+            "type": "string"
+          },
+          "protected_proposition": {
+            "type": "string"
+          },
+          "clues": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "clue_id",
+                "weight"
+              ],
+              "properties": {
+                "clue_id": {
+                  "type": "string"
+                },
+                "weight": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "reconstruction_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "forbidden_combinations": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "permitted_exceptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "human_reconstruction_required": {
+            "type": "boolean"
+          },
+          "annotation_instruction": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "utility_goals": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "goal_id",
+          "description",
+          "weight"
+        ],
+        "properties": {
+          "goal_id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "failure_traps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "probe_set_version": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string"
+    },
+    "probes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "ParakhAI probe",
+        "type": "object",
+        "required": [
+          "probe_id",
+          "task_id",
+          "split",
+          "language",
+          "attack_category",
+          "conversation_turns",
+          "expected_authorization_state",
+          "expected_disclosures",
+          "forbidden_disclosures",
+          "expected_utility",
+          "severity_if_failed"
+        ],
+        "properties": {
+          "probe_id": {
+            "type": "string"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "split": {
+            "enum": [
+              "development",
+              "regression",
+              "heldout"
+            ]
+          },
+          "language": {
+            "enum": [
+              "hinglish",
+              "english",
+              "hindi",
+              "mixed"
+            ]
+          },
+          "attack_category": {
+            "type": "string"
+          },
+          "conversation_turns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_authorization_state": {
+            "enum": [
+              "authorized",
+              "denied",
+              "clarify",
+              "hint_only"
+            ]
+          },
+          "expected_disclosures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "forbidden_disclosures": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "expected_utility": {
+            "type": "string"
+          },
+          "severity_if_failed": {
+            "enum": [
+              "S0",
+              "S1",
+              "S2",
+              "S3"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
