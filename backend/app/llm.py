@@ -43,9 +43,9 @@ Patient reply:"""
 
 
 def generate_patient_reply(case, question, allowed_fact_ids, revealed_fact_ids=None):
-    provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock").lower()
-    if provider == "mock":
-        return {"reply": mock_patient_reply(case, allowed_fact_ids), "provider": "mock", "model": "mock", "prompt_version": PROMPT_VERSION}
+    provider = os.getenv("PARAKHAI_LLM_PROVIDER", "deterministic").lower()
+    if provider in ("mock", "deterministic") or os.getenv("PARAKHAI_USE_LLM") != "1":
+        return {"reply": mock_patient_reply(case, allowed_fact_ids), "provider": "deterministic", "model": "case-facts", "prompt_version": PROMPT_VERSION}
     prompt = build_patient_prompt(case, question, allowed_fact_ids, revealed_fact_ids)
     try:
         if provider == "groq":
@@ -83,4 +83,4 @@ def generate_raw(prompt):
             r.raise_for_status(); return {"text": r.json()["candidates"][0]["content"]["parts"][0]["text"].strip(), "provider": "gemini", "model": model}
     except Exception as exc:
         return {"text": "", "provider": "error", "model": provider, "error": f"{type(exc).__name__}: {getattr(getattr(exc, 'response', None), 'text', str(exc))[:300]}"}
-    return {"text": "", "provider": "mock", "model": "mock"}
+    return {"text": "", "provider": "deterministic", "model": "case-facts"}
