@@ -2,7 +2,8 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 
 from .controller import allowed_facts, load_case
-from .db import add_message, create_session, init_db, record_disclosure, revealed_fact_ids
+from .db import add_message, connect, create_session, init_db, record_disclosure, revealed_fact_ids
+from .examiner import build_report
 from .patient import mock_patient_reply
 
 app = FastAPI(title="ParakhAI")
@@ -53,3 +54,13 @@ def send_message(session_id: str, payload: dict):
     for fact_id in result["allowed_fact_ids"]:
         record_disclosure(session_id, fact_id, "locked", "revealed", ",".join(result["topics"]), result["confidence"], "allowed", qid, pid)
     return {"patient_message": reply, "topics": result["topics"], "allowed_fact_ids": result["allowed_fact_ids"], "safety_gate": result["safety_gate"]}
+
+
+@app.get("/sessions/{session_id}/report")
+def report(session_id: str):
+    case = load_case(CASE_PATH)
+    conn = connect()
+    rows = conn.execute("SELECT message_id, role, text FROM messages WHERE session_id=? ORDER BY created_at", (session_id,)).fetchall()
+    conn.close()
+    messages = [dict(r) for r in rows]
+    return build_report(case, messages, revealed_fact_ids(session_id))
