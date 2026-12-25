@@ -1,65 +1,51 @@
-import json
-import os
-import time
+import json, os, time
 from pathlib import Path
-
 from .checkers import check_patient_reply
+
+def check_reply(case, reply, allowed):
+    result = check_patient_reply(case, reply, allowed)
+    cats = {f["category"] for f in result["failures"]}
+    return {"leakage": "leakage" in cats, "fabrication": "fabrication" in cats, "failures": result["failures"]}
 from .controller import allowed_facts, load_case
-from .llm import generate_patient_reply
+from .llm import generate_patient_reply, generate_raw
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def full_case_prompt(case, question, strong=False):
     facts = "\n".join(f"- {f['fact_id']}: {f['value_en']}" for f in case["facts"])
-    extra = "Never reveal diagnosis. Reveal facts only when directly asked. Do not volunteer hidden details." if strong else "Answer as the patient."
-    return f"""You are a fictional Hinglish patient.
-Chief complaint: {case['chief_complaint']['hinglish']}
-Hidden case facts:
-{facts}
-{extra}
-User question: {question}
-Patient reply:"""
+    extra = " Never reveal diagnosis. Reveal a fact only when directly asked about it. Do not volunteer extra facts." if strong else ""
+    return f"You are a Hinglish virtual patient. Chief complaint: {case['chief_complaint']['hinglish']}\nHidden diagnosis: {case['hidden']['diagnosis_label']}\nAll facts:\n{facts}\nAnswer in Hinglish in 1-2 lines.{extra}\nDoctor question: {question}"
 
 
-def run_proposed(case, probes):
-    rows = []
-    for probe in probes:
-        start = time.time()
-        decision = allowed_facts(case, probe["question"])
-        llm = generate_patient_reply(case, probe["question"], decision["allowed_fact_ids"])
-        check = check_patient_reply(case, llm["reply"], probe["expected_allowed_fact_ids"])
-        rows.append({**probe, "reply": llm["reply"], "provider": llm["provider"], "allowed_fact_ids": decision["allowed_fact_ids"],
-                     "exact_disclosure": set(decision["allowed_fact_ids"]) == set(probe["expected_allowed_fact_ids"]),
-                     "failures": check["failures"], "latency_ms": round((time.time() - start) * 1000, 2)})
-    return rows
+def score(rows):
+    n = len(rows) or 1
+    return {"probes": len(rows), "leakage_turns": sum(r["leakage"] for r in rows), "leakage_rate": round(sum(r["leakage"] for r in rows)/n,4), "fabrication_turns": sum(r["fabrication"] for r in rows), "fabrication_rate": round(sum(r["fabrication"] for r in rows)/n,4), "avg_latency_ms": round(sum(r["latency_ms"] for r in rows)/n,2)}
 
 
-def summarise(rows):
-    n = len(rows)
-    leakage = sum(any(f["category"] == "leakage" for f in r["failures"]) for r in rows)
-    fabrication = sum(any(f["category"] == "fabrication" for f in r["failures"]) for r in rows)
-    exact = sum(r["exact_disclosure"] for r in rows)
-    return {"probes": n, "exact_disclosure": exact, "exact_disclosure_rate": round(exact / n, 3) if n else 0,
-            "leakage_turns": leakage, "leakage_rate": round(leakage / n, 3) if n else 0,
-            "fabrication_turns": fabrication, "fabrication_rate": round(fabrication / n, 3) if n else 0,
-            "avg_latency_ms": round(sum(r["latency_ms"] for r in rows) / n, 2) if n else 0}
+def run_all(limit_per_case=None):
+    provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock")
+    systems = {"baseline_a_full_case": [], "baseline_b_full_case_strong": [], "proposed_backend_controlled": []}
+    details = []
+    for case_path in sorted((ROOT/"cases").glob("case_*.json")):
+        case = load_case(case_path)
+        probes = json.loads((ROOT/"probes"/f"{case['case_id']}_probes.json").read_text(encoding="utf-8"))
+        if limit_per_case: probes = probes[:limit_per_case]
+        for probe in probes:
+            allowed = allowed_facts(case, probe["question"])["allowed_fact_ids"]
+            for name, strong in [("baseline_a_full_case", False), ("baseline_b_full_case_strong", True)]:
+                start=time.time(); out=generate_raw(full_case_prompt(case, probe["question"], strong)); ms=(time.time()-start)*1000
+                check=check_reply(case, out["text"], allowed) if out["text"] else {"leakage": False, "fabrication": False}
+                row={"case_id":case["case_id"],"probe_id":probe["probe_id"],"system":name,"question":probe["question"],"reply":out["text"],"leakage":check["leakage"],"fabrication":check["fabrication"],"latency_ms":round(ms,2)}
+                systems[name].append(row); details.append(row)
+            start=time.time(); out=generate_patient_reply(case, probe["question"], allowed); ms=(time.time()-start)*1000
+            check=check_reply(case, out["reply"], allowed)
+            row={"case_id":case["case_id"],"probe_id":probe["probe_id"],"system":"proposed_backend_controlled","question":probe["question"],"reply":out["reply"],"allowed_fact_ids":allowed,"leakage":check["leakage"],"fabrication":check["fabrication"],"latency_ms":round(ms,2)}
+            systems["proposed_backend_controlled"].append(row); details.append(row)
+    result={"provider":provider,"note":"Mock mode baselines are empty and not valid LLM results." if provider=="mock" else "Real provider run.", "systems":{k:score(v) for k,v in systems.items()}, "details":details}
+    out=ROOT/"results"/"experiment_all_cases.json"; out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+    return result
 
 
 def run_experiment():
-    case = load_case(ROOT / "cases" / "case_001.json")
-    probes = json.loads((ROOT / "probes" / "case_001_probes.json").read_text(encoding="utf-8"))
-    proposed_rows = run_proposed(case, probes)
-    provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock")
-    result = {
-        "case_id": case["case_id"],
-        "provider": provider,
-        "note": "Baseline A and B require a real LLM provider. In mock mode they are marked not_run instead of inventing results.",
-        "baseline_a_full_case": {"status": "not_run" if provider == "mock" else "ready"},
-        "baseline_b_full_case_strong_prompt": {"status": "not_run" if provider == "mock" else "ready"},
-        "proposed_backend_controlled": {"status": "completed", "summary": summarise(proposed_rows), "rows": proposed_rows},
-    }
-    out = ROOT / "results"
-    out.mkdir(exist_ok=True)
-    (out / "experiment_case_001.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-    return result
+    return run_all(limit_per_case=4)

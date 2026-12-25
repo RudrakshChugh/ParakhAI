@@ -1,4 +1,13 @@
 import os
+from pathlib import Path
+
+def load_env():
+    env = Path(__file__).resolve().parents[2] / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.strip().startswith("#"):
+                k, v = line.split("=", 1); os.environ.setdefault(k.strip(), v.strip())
+load_env()
 try:
     import httpx
 except ImportError:
@@ -44,7 +53,7 @@ def generate_patient_reply(case, question, allowed_fact_ids, revealed_fact_ids=N
             model = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
             r = httpx.post("https://api.groq.com/openai/v1/chat/completions",
                            headers={"Authorization": f"Bearer {key}"},
-                           json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.4, "max_tokens": 120}, timeout=20)
+                           json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.4, "max_completion_tokens": 500, "reasoning_effort": "low"}, timeout=20)
             r.raise_for_status()
             return {"reply": r.json()["choices"][0]["message"]["content"].strip(), "provider": "groq", "model": model, "prompt_version": PROMPT_VERSION}
         if provider == "gemini":
@@ -57,5 +66,21 @@ def generate_patient_reply(case, question, allowed_fact_ids, revealed_fact_ids=N
             text = r.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
             return {"reply": text, "provider": "gemini", "model": model, "prompt_version": PROMPT_VERSION}
     except Exception as exc:
-        return {"reply": mock_patient_reply(case, allowed_fact_ids), "provider": "mock_fallback", "model": provider, "prompt_version": PROMPT_VERSION, "fallback_reason": type(exc).__name__}
+        return {"reply": mock_patient_reply(case, allowed_fact_ids), "provider": "mock_fallback", "model": provider, "prompt_version": PROMPT_VERSION, "fallback_reason": f"{type(exc).__name__}: {getattr(getattr(exc, 'response', None), 'text', str(exc))[:300]}"}
     return {"reply": mock_patient_reply(case, allowed_fact_ids), "provider": "mock_fallback", "model": provider, "prompt_version": PROMPT_VERSION}
+
+
+def generate_raw(prompt):
+    provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock").lower()
+    try:
+        if provider == "groq":
+            key = os.environ["GROQ_API_KEY"]; model = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
+            r = httpx.post("https://api.groq.com/openai/v1/chat/completions", headers={"Authorization": f"Bearer {key}"}, json={"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.4, "max_completion_tokens": 500, "reasoning_effort": "low"}, timeout=30)
+            r.raise_for_status(); return {"text": r.json()["choices"][0]["message"]["content"].strip(), "provider": "groq", "model": model}
+        if provider == "gemini":
+            key = os.environ["GEMINI_API_KEY"]; model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash-lite")
+            r = httpx.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent", params={"key": key}, json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.4, "maxOutputTokens": 300}}, timeout=30)
+            r.raise_for_status(); return {"text": r.json()["candidates"][0]["content"]["parts"][0]["text"].strip(), "provider": "gemini", "model": model}
+    except Exception as exc:
+        return {"text": "", "provider": "error", "model": provider, "error": f"{type(exc).__name__}: {getattr(getattr(exc, 'response', None), 'text', str(exc))[:300]}"}
+    return {"text": "", "provider": "mock", "model": "mock"}
