@@ -47,7 +47,7 @@ def controller_check(payload: dict):
 
 @app.post("/sessions")
 def start_session(payload: dict):
-case = get_case(payload.get("case_id", "case_001"))
+    case = get_case(payload.get("case_id", "case_001"))
     session_id = create_session(case)
     add_message(session_id, "patient", case["chief_complaint"]["hinglish"])
     return {"session_id": session_id, "patient_display_name": case["patient"]["display_name"], "chief_complaint": case["chief_complaint"]["hinglish"]}
