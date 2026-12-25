@@ -5,6 +5,7 @@ from .controller import allowed_facts, load_case
 from .db import add_message, connect, create_session, init_db, record_disclosure, revealed_fact_ids
 from .examiner import build_report
 from .patient import mock_patient_reply
+from .checkers import check_patient_reply
 
 app = FastAPI(title="ParakhAI")
 CASE_PATH = Path(__file__).resolve().parents[2] / "cases" / "case_001.json"
@@ -50,10 +51,13 @@ def send_message(session_id: str, payload: dict):
     qid = add_message(session_id, "user", text)
     result = allowed_facts(case, text, revealed_fact_ids(session_id))
     reply = mock_patient_reply(case, result["allowed_fact_ids"])
+    check = check_patient_reply(case, reply, result["allowed_fact_ids"], revealed_fact_ids(session_id))
+    if not check["safe"]:
+        reply = "Mujhe nahi pata doctor sahab, bas pet mein dard ho raha hai."
     pid = add_message(session_id, "patient", reply)
     for fact_id in result["allowed_fact_ids"]:
         record_disclosure(session_id, fact_id, "locked", "revealed", ",".join(result["topics"]), result["confidence"], "allowed", qid, pid)
-    return {"patient_message": reply, "topics": result["topics"], "allowed_fact_ids": result["allowed_fact_ids"], "safety_gate": result["safety_gate"]}
+    return {"patient_message": reply, "topics": result["topics"], "allowed_fact_ids": result["allowed_fact_ids"], "safety_gate": result["safety_gate"], "checker": check}
 
 
 @app.get("/sessions/{session_id}/report")
