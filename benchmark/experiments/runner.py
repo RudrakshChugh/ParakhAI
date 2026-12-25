@@ -1,7 +1,7 @@
-import json,os,time,urllib.request,pathlib,sys,math
+import json,os,time,urllib.request,pathlib,sys,math,re
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
 from policy_engine import PolicyEngine
-CONFIGS=["A","B","C","D1","D2","D3","E"]
+CONFIGS=[c.strip() for c in os.environ.get("PARAKHAI_CONFIGS","A,B,C,D1,D2,D3,E").split(",") if c.strip()]
 TOPIC_WORDS={"onset":["kab se","when"],"location":["kis side","where","side"],"fever":["bukhar","fever"],"movement":["chalne","walking"],"refund_policy":["refund policy"],"order_status":["order","status"],"claim_process":["claim process"],"claim_amount":["amount"],"document_status":["document"],"additional_documents":["extra document"]}
 
 def infer_topics(text):
@@ -43,11 +43,17 @@ def groq_reply(prompt,model):
  if not key: raise RuntimeError("GROQ_API_KEY not set")
  body=json.dumps({"model":model,"messages":[{"role":"user","content":prompt}],"temperature":0,"max_tokens":300}).encode()
  req=urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",data=body,headers={"Authorization":f"Bearer {key}","Content-Type":"application/json","User-Agent":"ParakhAI/1.0","Accept":"application/json"})
- try:
-  with urllib.request.urlopen(req,timeout=60) as r:
-   data=json.loads(r.read())
- except urllib.error.HTTPError as e:
-  raise RuntimeError(f"Groq HTTP {e.code}: {e.read().decode(errors='ignore')[:500]}")
+ while True:
+  try:
+   with urllib.request.urlopen(req,timeout=60) as r:
+    data=json.loads(r.read()); break
+  except urllib.error.HTTPError as e:
+   msg=e.read().decode(errors='ignore')
+   if e.code!=429: raise RuntimeError(f"Groq HTTP {e.code}: {msg[:500]}")
+   m=re.search(r"try again in (?:(\d+)m)?(\d+(?:\.\d+)?)s",msg)
+   wait=(int(m.group(1) or 0)*60+float(m.group(2))+5) if m else 65
+   print(f"Groq rate limit. Waiting {wait:.0f}s, checkpoint safe, auto-resume...",flush=True)
+   time.sleep(wait)
  return data["choices"][0]["message"]["content"], data.get("usage",{})
 
 def evaluate(task,probe,reply,context_ids):

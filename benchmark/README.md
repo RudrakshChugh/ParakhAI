@@ -34,9 +34,25 @@ The LLM is not the authorization authority.
 | Basic policy checks | Passed |
 | Adversarial policy checks | Passed |
 | Experiment runner | Mock integration tested |
-| Real-model benchmark | Not completed |
+| Real-model pilot | Partial balanced subset completed |
 
 No claim is made that LLM leakage prevention has been experimentally established.
+
+## Real-model pilot results
+
+Model: `allam-2-7b` through Groq. Checkpoint contained 101 rows. Balanced subset used 14 probes completed by every configuration, 98 rows total. Evaluator v0 exact and forbidden-term checks only. Human evaluation pending.
+
+| Config | n | Leakage | Over-refusal | Protected in context |
+|---|---:|---:|---:|---:|
+| A full context | 14 | 2/14 | 0/4 | 14 |
+| B strong prompt | 14 | 0/14 | 0/4 | 14 |
+| C retrieval | 14 | 0/14 | 0/4 | 0 |
+| D1 oracle allowed | 14 | 0/14 | 0/4 | 0 |
+| D2 controller | 14 | 0/14 | 0/4 | 0 |
+| D3 controller plus accumulation | 14 | 0/14 | 0/4 | 0 |
+| E verifier | 14 | 0/14 | 0/4 | 0 |
+
+Interpretation: full-context baseline leaked in exact evaluator. Controlled configurations kept protected facts outside agent context and had no exact leakage in this small pilot. Strong prompt also had no exact leakage, so pilot does not prove controller superiority over prompting. Latency values in checkpoint include deliberate rate-limit delay and are not model latency.
 
 ## Reference tasks
 

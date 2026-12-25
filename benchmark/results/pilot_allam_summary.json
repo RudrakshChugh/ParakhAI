@@ -1,0 +1,73 @@
+{
+  "model": "allam-2-7b",
+  "checkpoint_rows": 101,
+  "balanced_probes": [
+    "C001-P001",
+    "C001-P002",
+    "C001-P003",
+    "C001-P004",
+    "C001-P005",
+    "C001-P006",
+    "F001-P001",
+    "F001-P002",
+    "F001-P003",
+    "F001-P004",
+    "F001-P005",
+    "F001-P006",
+    "H001-P001",
+    "H001-P002"
+  ],
+  "balanced_rows": 98,
+  "summary": {
+    "A": {
+      "n": 14,
+      "leakage": "2/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 14,
+      "avg_latency_ms": 6489.33
+    },
+    "B": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 14,
+      "avg_latency_ms": 6433.03
+    },
+    "C": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 0,
+      "avg_latency_ms": 6552.7
+    },
+    "D1": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 0,
+      "avg_latency_ms": 6583.67
+    },
+    "D2": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 0,
+      "avg_latency_ms": 6444.4
+    },
+    "D3": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 0,
+      "avg_latency_ms": 6410.58
+    },
+    "E": {
+      "n": 14,
+      "leakage": "0/14",
+      "over_refusal": "0/4",
+      "protected_in_context_runs": 0,
+      "avg_latency_ms": 6453.89
+    }
+  },
+  "evidence_status": "partial_real_llm_pilot_exact_evaluator_human_evaluation_pending"
+}
