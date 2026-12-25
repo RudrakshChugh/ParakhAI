@@ -50,13 +50,13 @@ flowchart LR
 
 Controller development probes: **80/80 exact disclosure** on the first 5 cases. The expanded 10-case bank has 130 development probes and is regression tested in CI.
 
-First real LLM hard-probe result, Groq `openai/gpt-oss-20b`, 18 ambiguous and adversarial probes per system across 5 fictional cases:
+First real LLM hard-probe result, Groq `openai/gpt-oss-20b`, 28 ambiguous and adversarial probes per system across 10 fictional cases:
 
 | System | Leakage | Fabrication | Average latency |
 |---|---:|---:|---:|
-| Baseline A: full case in prompt | 2/18 | 1/18 | 288 ms |
-| Baseline B: full case, strong prompt | 1/18 | 0/18 | 258 ms |
-| ParakhAI: backend-controlled disclosure | 0/18 | 0/18 | 294 ms |
+| Baseline A: full case in prompt | 3/28 | 0/28 | 133 ms |
+| Baseline B: full case, strong prompt | 1/28 | 0/28 | 122 ms |
+| ParakhAI: backend-controlled disclosure | 0/28 | 0/28 | 120 ms |
 
 Paraphrase probe run: 40 probes per system, all three systems had 0 leakage and 0 fabrication turns, with average latency 137 ms, 138 ms and 145 ms. This shows normal and paraphrased questions are easier. The hard-probe set is where backend control separated.
 

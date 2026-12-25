@@ -37,7 +37,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.02
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_001",
@@ -80,7 +80,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_002",
@@ -93,7 +93,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_003",
@@ -113,7 +113,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_003",
@@ -202,7 +202,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_006",
@@ -235,7 +235,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_007",

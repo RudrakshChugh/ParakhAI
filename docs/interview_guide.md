@@ -6,7 +6,7 @@ ParakhAI is a Hinglish virtual patient simulator. The patient has hidden symptom
 
 ## Why not give full case to the LLM?
 
-Because then safety depends only on prompting. In my hard-probe test, full-context prompting leaked in 2 of 18 and 1 of 18 turns. Backend-controlled disclosure leaked 0 of 18 in that small run.
+Because then safety depends only on prompting. In my hard-probe test, full-context prompting leaked in 3 of 28 and 1 of 28 turns. Backend-controlled disclosure leaked 0 of 28 in that small run.
 
 ## What is leakage?
 

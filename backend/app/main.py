@@ -38,11 +38,11 @@ def benchmark_latest():
         "provider": "Groq",
         "model": "openai/gpt-oss-20b",
         "probe_set": "hard probes: ambiguous and adversarial",
-        "probes_per_system": 18,
+        "probes_per_system": 28,
         "systems": [
-            {"name": "Baseline A: full case in prompt", "leakage": "2/18", "fabrication": "1/18", "avg_latency_ms": 288},
-            {"name": "Baseline B: full case, strong prompt", "leakage": "1/18", "fabrication": "0/18", "avg_latency_ms": 258},
-            {"name": "ParakhAI: backend-controlled disclosure", "leakage": "0/18", "fabrication": "0/18", "avg_latency_ms": 294},
+            {"name": "Baseline A: full case in prompt", "leakage": "3/28", "fabrication": "0/28", "avg_latency_ms": 133},
+            {"name": "Baseline B: full case, strong prompt", "leakage": "1/28", "fabrication": "0/28", "avg_latency_ms": 122},
+            {"name": "ParakhAI: backend-controlled disclosure", "leakage": "0/28", "fabrication": "0/28", "avg_latency_ms": 120},
         ],
         "note": "Small first result, not a final benchmark claim. Direct-question run showed no leakage for any system.",
     }

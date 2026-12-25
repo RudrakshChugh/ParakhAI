@@ -16,9 +16,9 @@ const CASES = [
   {id:'case_010', title:'Anxiety and sleep', desc:'Worry and poor sleep', samples:['Kab se ghabrahat hoti hai?','Neend kaisi hai?','Dhyan lagta hai kaam mein?','Khud ko nuksan pahunchane ka khayal aata hai?']},
 ]
 const BENCH = [
-  ['Baseline A: full case in prompt','2/18','1/18','288 ms'],
-  ['Baseline B: full case, strong prompt','1/18','0/18','258 ms'],
-  ['ParakhAI: backend-controlled','0/18','0/18','294 ms'],
+  ['Baseline A: full case in prompt','3/28','0/28','133 ms'],
+  ['Baseline B: full case, strong prompt','1/28','0/28','122 ms'],
+  ['ParakhAI: backend-controlled','0/28','0/28','120 ms'],
 ]
 
 function App(){
@@ -63,7 +63,7 @@ function App(){
       <p className="note">Fictional training cases only. Not for diagnosis or treatment. Backend status: {health}.</p></div>
       <div className="metrics">
         <div><b>10</b><span>fictional cases</span></div><div><b>130</b><span>development probes</span></div>
-        <div><b>0/18</b><span>hard-probe leakage</span></div><div><b>21</b><span>tests passing</span></div>
+        <div><b>0/28</b><span>hard-probe leakage</span></div><div><b>21</b><span>tests passing</span></div>
       </div>
     </header>
 
@@ -96,7 +96,7 @@ function App(){
       <p>The patient model never receives the full hidden case or diagnosis. A backend disclosure controller decides which facts are allowed, then leakage and fabrication checkers verify the reply.</p>
       <div className="tablewrap"><table><thead><tr><th>System</th><th>Leakage</th><th>Fabrication</th><th>Latency</th></tr></thead>
       <tbody>{BENCH.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
-      <p className="note">Groq openai/gpt-oss-20b, 18 ambiguous and adversarial probes per system across 5 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.</p>
+      <p className="note">Groq openai/gpt-oss-20b, 28 ambiguous and adversarial probes per system across 10 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.</p>
     </section>
 
     <section className="panel"><h2>Failure examples we measure</h2>
