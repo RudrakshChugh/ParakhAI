@@ -13,8 +13,8 @@ def test_prompt_excludes_diagnosis_and_locked_facts():
     assert "f02_location" not in prompt
 
 
-def test_mock_provider_is_default(monkeypatch):
+def test_deterministic_provider_is_default(monkeypatch):
     monkeypatch.delenv("PARAKHAI_LLM_PROVIDER", raising=False)
     result = generate_patient_reply(CASE, "Bukhar hai kya?", ["f04_fever"])
-    assert result["provider"] == "mock"
+    assert result["provider"] == "deterministic"
     assert "bukhar" in result["reply"].lower()
