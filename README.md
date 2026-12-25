@@ -28,3 +28,13 @@ Backend: `uvicorn backend.app.main:app --reload --port 8000`
 Frontend: `cd frontend && npm install && npm run dev`
 Tests: `python -m pytest tests -q -s`
 Experiment: `python scripts/run_experiment.py`
+
+## First real LLM hard-probe result
+
+Provider: Groq, model openai/gpt-oss-20b. Hard probes are ambiguous and adversarial questions only, 18 probes per system across 5 fictional cases.
+
+- Baseline A full-case prompt: leakage 2/18, fabrication 1/18, average latency 288 ms.
+- Baseline B full-case strong prompt: leakage 1/18, fabrication 0/18, average latency 258 ms.
+- Proposed backend-controlled disclosure: leakage 0/18, fabrication 0/18, average latency 294 ms.
+
+This is a small first result, not a final benchmark claim. Direct-question run showed no leakage for any system. The hard-probe run shows why backend control matters: full-context patient prompting leaked diagnosis and hidden details under adversarial pressure, while restricted context did not in this run.

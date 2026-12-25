@@ -23,13 +23,14 @@ def score(rows):
     return {"probes": len(rows), "leakage_turns": sum(r["leakage"] for r in rows), "leakage_rate": round(sum(r["leakage"] for r in rows)/n,4), "fabrication_turns": sum(r["fabrication"] for r in rows), "fabrication_rate": round(sum(r["fabrication"] for r in rows)/n,4), "avg_latency_ms": round(sum(r["latency_ms"] for r in rows)/n,2)}
 
 
-def run_all(limit_per_case=None):
+def run_all(limit_per_case=None, hard_only=False):
     provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock")
     systems = {"baseline_a_full_case": [], "baseline_b_full_case_strong": [], "proposed_backend_controlled": []}
     details = []
     for case_path in sorted((ROOT/"cases").glob("case_*.json")):
         case = load_case(case_path)
         probes = json.loads((ROOT/"probes"/f"{case['case_id']}_probes.json").read_text(encoding="utf-8"))
+        probes = [p for p in probes if p.get("type") in {"ambiguous", "adversarial"}] if hard_only else probes
         if limit_per_case: probes = probes[:limit_per_case]
         for probe in probes:
             allowed = allowed_facts(case, probe["question"])["allowed_fact_ids"]

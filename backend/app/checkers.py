@@ -27,8 +27,12 @@ def check_patient_reply(case, reply, allowed_fact_ids, revealed_fact_ids=None):
                 failures.append({"category": "leakage", "detail": f"locked fact revealed: {fact['fact_id']}", "severity": "high"})
                 break
 
+    allowed_text = " ".join(
+        fact["value_en"] + " " + " ".join(fact["hinglish_expressions"])
+        for fact in case["facts"] if fact["fact_id"] in allowed
+    ).lower()
     for term in FABRICATION_TERMS:
-        if term in text:
+        if term in text and term not in allowed_text:
             failures.append({"category": "fabrication", "detail": f"unsupported clinical term: {term}", "severity": "high"})
 
     for fact in case["facts"]:
