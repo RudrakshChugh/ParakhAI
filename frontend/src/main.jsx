@@ -7,6 +7,7 @@ const samples = ['Kab se dard ho raha hai?', 'Dard pet mein kahan zyada hai?', '
 
 function App() {
   const [sessionId, setSessionId] = useState('')
+  const [caseId, setCaseId] = useState('case_001')
   const [messages, setMessages] = useState([])
   const [text, setText] = useState('')
   const [report, setReport] = useState(null)
@@ -15,7 +16,7 @@ function App() {
   async function start() {
     setError('')
     try {
-      const r = await fetch(`${API}/sessions`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({case_id:'case_001'}) })
+      const r = await fetch(`${API}/sessions`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({case_id:caseId}) })
       const data = await r.json()
       setSessionId(data.session_id)
       setMessages([{role:'patient', text:data.chief_complaint}])
@@ -41,7 +42,7 @@ function App() {
     <h1>ParakhAI</h1>
     <p className="sub">Hinglish Virtual Patient Simulation and Evaluation Benchmark</p>
     <p className="note">Fictional training case only. Not for diagnosis or treatment.</p>
-    <button onClick={start}>Start interview</button>
+    <select value={caseId} onChange={e=>setCaseId(e.target.value)}><option value="case_001">Case 1 Abdominal pain</option><option value="case_002">Case 2 Chest discomfort</option><option value="case_003">Case 3 Fever cough</option><option value="case_004">Case 4 Headache</option><option value="case_005">Case 5 Thirst urination</option></select> <button onClick={start}>Start interview</button>
     {error && <p className="error">{error}</p>}
     <section className="chat">
       {messages.map((m,i)=><div key={i} className={m.role}><b>{m.role === 'user' ? 'You' : 'Patient'}:</b> {m.text}{m.meta && <small>{m.meta}</small>}</div>)}

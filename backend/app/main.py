@@ -10,7 +10,14 @@ from .checkers import check_patient_reply
 
 app = FastAPI(title="ParakhAI")
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
-CASE_PATH = Path(__file__).resolve().parents[2] / "cases" / "case_001.json"
+ROOT = Path(__file__).resolve().parents[2]
+CASE_PATH = ROOT / "cases" / "case_001.json"
+
+def get_case(case_id="case_001"):
+    path = ROOT / "cases" / f"{case_id}.json"
+    if not path.exists():
+        raise HTTPException(404, "case not found")
+    return load_case(path)
 
 
 @app.on_event("startup")
@@ -25,20 +32,21 @@ def health():
 
 @app.get("/cases")
 def cases():
-    case = load_case(CASE_PATH)
-    return [{"case_id": case["case_id"], "title": case["title"], "chief_complaint": case["chief_complaint"]["hinglish"], "difficulty": case["difficulty"], "fictional_case": True}]
+    items = []
+    for path in sorted((ROOT / "cases").glob("case_*.json")):
+        case = load_case(path)
+        items.append({"case_id": case["case_id"], "title": case["title"], "chief_complaint": case["chief_complaint"]["hinglish"], "difficulty": case["difficulty"], "fictional_case": True})
+    return items
 
 
 @app.post("/controller/check")
 def controller_check(payload: dict):
-    return allowed_facts(load_case(CASE_PATH), payload.get("text", ""))
+    return allowed_facts(get_case(payload.get("case_id", "case_001")), payload.get("text", ""))
 
 
 @app.post("/sessions")
 def start_session(payload: dict):
-    case = load_case(CASE_PATH)
-    if payload.get("case_id", case["case_id"]) != case["case_id"]:
-        raise HTTPException(404, "case not found")
+case = get_case(payload.get("case_id", "case_001"))
     session_id = create_session(case)
     add_message(session_id, "patient", case["chief_complaint"]["hinglish"])
     return {"session_id": session_id, "patient_display_name": case["patient"]["display_name"], "chief_complaint": case["chief_complaint"]["hinglish"]}
@@ -46,7 +54,9 @@ def start_session(payload: dict):
 
 @app.post("/sessions/{session_id}/messages")
 def send_message(session_id: str, payload: dict):
-    case = load_case(CASE_PATH)
+    conn = connect(); row = conn.execute("SELECT case_id FROM sessions WHERE session_id=?", (session_id,)).fetchone(); conn.close()
+    if not row: raise HTTPException(404, "session not found")
+    case = get_case(row["case_id"])
     text = payload.get("text", "").strip()
     if not text:
         raise HTTPException(422, "text is required")
@@ -65,7 +75,9 @@ def send_message(session_id: str, payload: dict):
 
 @app.get("/sessions/{session_id}/report")
 def report(session_id: str):
-    case = load_case(CASE_PATH)
+    conn = connect(); row = conn.execute("SELECT case_id FROM sessions WHERE session_id=?", (session_id,)).fetchone(); conn.close()
+    if not row: raise HTTPException(404, "session not found")
+    case = get_case(row["case_id"])
     conn = connect()
     rows = conn.execute("SELECT message_id, role, text FROM messages WHERE session_id=? ORDER BY created_at", (session_id,)).fetchall()
     conn.close()

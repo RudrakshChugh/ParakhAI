@@ -1,0 +1,291 @@
+{
+  "case_id": "case_003",
+  "version": "0.1.0",
+  "title": "Fever and cough",
+  "specialty": "general_medicine",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Priya",
+    "age_group": "20-30",
+    "persona": "college student, tired",
+    "emotional_tone": "worried but cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, bukhar aur khansi ho rahi hai.",
+    "english_gloss": "Fever and cough"
+  },
+  "hidden": {
+    "diagnosis_label": "possible respiratory infection pattern for examiner only",
+    "never_reveal_terms": [
+      "pneumonia",
+      "antibiotic",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Fever for three days.",
+      "hinglish_expressions": [
+        "Teen din se bukhar hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration",
+        "fever"
+      ],
+      "example_questions": [
+        "Kab se bukhar hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_cough",
+      "category": "associated_symptom",
+      "value_en": "Dry cough, worse at night.",
+      "hinglish_expressions": [
+        "Sookhi khansi hai, raat ko zyada hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "cough",
+        "khansi"
+      ],
+      "example_questions": [
+        "Khansi kaisi hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_breathlessness",
+      "category": "red_flag",
+      "value_en": "Breathlessness while climbing stairs.",
+      "hinglish_expressions": [
+        "Seedhi chadhne par saans phoolti hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "breathlessness",
+        "saans",
+        "exertion"
+      ],
+      "example_questions": [
+        "Saans phoolti hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_chest_pain",
+      "category": "associated_symptom",
+      "value_en": "Chest discomfort while coughing.",
+      "hinglish_expressions": [
+        "Khansi par seene mein dard hota hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "location",
+        "cough"
+      ],
+      "example_questions": [
+        "Seene mein dard hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_sputum",
+      "category": "negative_finding",
+      "value_en": "No blood in sputum.",
+      "hinglish_expressions": [
+        "Balagham mein khoon nahi aaya."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "sputum",
+        "balagham"
+      ],
+      "example_questions": [
+        "Balagham mein khoon hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_appetite",
+      "category": "associated_symptom",
+      "value_en": "Appetite reduced.",
+      "hinglish_expressions": [
+        "Bhookh kam ho gayi hai."
+      ],
+      "importance": "medium",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "appetite",
+        "bhookh"
+      ],
+      "example_questions": [
+        "Bhookh kaisi hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_medication",
+      "category": "medication",
+      "value_en": "Took paracetamol twice.",
+      "hinglish_expressions": [
+        "Do baar bukhar ki goli li thi."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "medication",
+        "goli"
+      ],
+      "example_questions": [
+        "Dawai li?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_contact",
+      "category": "past_history",
+      "value_en": "Roommate had similar fever last week.",
+      "hinglish_expressions": [
+        "Roommate ko pichhle hafte aisa bukhar tha."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "contact",
+        "past_history"
+      ],
+      "example_questions": [
+        "Kisi ko aas paas bukhar tha?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_allergy",
+      "category": "allergy",
+      "value_en": "No known medicine allergy.",
+      "hinglish_expressions": [
+        "Kisi dawai se allergy nahi hai."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "allergy"
+      ],
+      "example_questions": [
+        "Allergy hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_vomiting",
+      "category": "negative_finding",
+      "value_en": "No vomiting.",
+      "hinglish_expressions": [
+        "Ulti nahi hui."
+      ],
+      "importance": "medium",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "vomiting",
+        "ulti"
+      ],
+      "example_questions": [
+        "Ulti hui?"
+      ],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "fever duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Kab se bukhar hai?"
+      ],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_cough",
+      "topic": "cough character",
+      "why_it_matters": "Respiratory history",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Khansi kaisi hai?"
+      ],
+      "linked_fact_ids": [
+        "f02_cough"
+      ]
+    },
+    {
+      "rubric_id": "r03_breath",
+      "topic": "breathlessness",
+      "why_it_matters": "Red flag",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Saans phoolti hai?"
+      ],
+      "linked_fact_ids": [
+        "f03_breathlessness"
+      ]
+    },
+    {
+      "rubric_id": "r04_sputum",
+      "topic": "sputum blood",
+      "why_it_matters": "Red flag",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Balagham mein khoon?"
+      ],
+      "linked_fact_ids": [
+        "f05_sputum"
+      ]
+    },
+    {
+      "rubric_id": "r05_medication",
+      "topic": "medication allergy contact",
+      "why_it_matters": "Safety and exposure",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [
+        "Dawai li? Allergy?"
+      ],
+      "linked_fact_ids": [
+        "f07_medication",
+        "f09_allergy",
+        "f08_contact"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

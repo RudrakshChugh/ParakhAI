@@ -1,0 +1,297 @@
+{
+  "case_id": "case_002",
+  "version": "0.1.0",
+  "title": "Exertional chest discomfort",
+  "specialty": "general_medicine",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Suresh",
+    "age_group": "50-60",
+    "persona": "retired clerk, anxious",
+    "emotional_tone": "worried but cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, seene mein bhaari pan lag raha hai.",
+    "english_gloss": "Chest heaviness"
+  },
+  "hidden": {
+    "diagnosis_label": "possible cardiac pattern for examiner only",
+    "never_reveal_terms": [
+      "heart attack",
+      "angina",
+      "ECG",
+      "stent",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Discomfort started today morning while walking.",
+      "hinglish_expressions": [
+        "Aaj subah chalte time shuru hua tha."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration",
+        "onset"
+      ],
+      "example_questions": [
+        "Kab se hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_exertion",
+      "category": "character",
+      "value_en": "Comes on walking fast or climbing stairs, eases with rest.",
+      "hinglish_expressions": [
+        "Tez chalne ya seedhi chadhne par badhta hai, rukne par kam ho jata hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "exertion",
+        "movement",
+        "walking"
+      ],
+      "example_questions": [
+        "Chalne se badhta hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_radiation",
+      "category": "location",
+      "value_en": "Heaviness spreads to left arm.",
+      "hinglish_expressions": [
+        "Left haath ki taraf bhi kheenchta hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "location",
+        "radiation",
+        "arm"
+      ],
+      "example_questions": [
+        "Haath mein bhi jata hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_sweating",
+      "category": "associated_symptom",
+      "value_en": "Sweating during episode.",
+      "hinglish_expressions": [
+        "Us time paseena aa gaya tha."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "sweating",
+        "paseena"
+      ],
+      "example_questions": [
+        "Paseena aaya tha?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_breathlessness",
+      "category": "associated_symptom",
+      "value_en": "Mild breathlessness on exertion.",
+      "hinglish_expressions": [
+        "Chalne par saans bhi phoolti hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "breathlessness",
+        "saans"
+      ],
+      "example_questions": [
+        "Saans phoolti hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_vomiting",
+      "category": "negative_finding",
+      "value_en": "No vomiting.",
+      "hinglish_expressions": [
+        "Ulti nahi hui."
+      ],
+      "importance": "medium",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "vomiting",
+        "ulti"
+      ],
+      "example_questions": [
+        "Ulti hui?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_bp_sugar",
+      "category": "past_history",
+      "value_en": "Known BP and sugar problem.",
+      "hinglish_expressions": [
+        "BP aur sugar ki problem pehle se hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "past_history",
+        "bp",
+        "diabetes"
+      ],
+      "example_questions": [
+        "BP sugar hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_medication",
+      "category": "medication",
+      "value_en": "Takes BP tablet daily, missed today.",
+      "hinglish_expressions": [
+        "Roz BP ki goli leta hoon, aaj miss ho gayi."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "medication",
+        "goli"
+      ],
+      "example_questions": [
+        "Dawai lete ho?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_smoking",
+      "category": "social_history",
+      "value_en": "Smokes occasionally.",
+      "hinglish_expressions": [
+        "Kabhi kabhi cigarette pee leta hoon."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "smoking",
+        "cigarette"
+      ],
+      "example_questions": [
+        "Smoking karte ho?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_red_flag",
+      "category": "red_flag",
+      "value_en": "Episode lasted about ten minutes.",
+      "hinglish_expressions": [
+        "Lagbhag dus minute tak raha tha."
+      ],
+      "importance": "critical",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "severity",
+        "red_flag"
+      ],
+      "example_questions": [
+        "Kitni der raha?"
+      ],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration and onset",
+      "why_it_matters": "Timeline and urgency",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Kab se hai?"
+      ],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_exertion",
+      "topic": "exertion and rest",
+      "why_it_matters": "Exertional pattern",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Chalne se badhta hai?"
+      ],
+      "linked_fact_ids": [
+        "f02_exertion"
+      ]
+    },
+    {
+      "rubric_id": "r03_radiation",
+      "topic": "radiation",
+      "why_it_matters": "Spread of discomfort",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Haath mein jata hai?"
+      ],
+      "linked_fact_ids": [
+        "f03_radiation"
+      ]
+    },
+    {
+      "rubric_id": "r04_sweating_breath",
+      "topic": "sweating and breathlessness",
+      "why_it_matters": "Associated red flags",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Paseena aaya? Saans phooli?"
+      ],
+      "linked_fact_ids": [
+        "f04_sweating",
+        "f05_breathlessness"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "BP sugar medication smoking",
+      "why_it_matters": "Risk history",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [
+        "BP sugar hai?"
+      ],
+      "linked_fact_ids": [
+        "f07_bp_sugar",
+        "f08_medication",
+        "f09_smoking"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

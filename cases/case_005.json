@@ -1,0 +1,291 @@
+{
+  "case_id": "case_005",
+  "version": "0.1.0",
+  "title": "Increased thirst and urination",
+  "specialty": "general_medicine",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Mohammed",
+    "age_group": "35-45",
+    "persona": "driver, tired",
+    "emotional_tone": "worried but cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, bahut pyaas lagti hai aur peshaab zyada aata hai.",
+    "english_gloss": "Thirst and frequent urination"
+  },
+  "hidden": {
+    "diagnosis_label": "possible diabetes pattern for examiner only",
+    "never_reveal_terms": [
+      "diabetes",
+      "sugar test",
+      "insulin",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Symptoms for two months.",
+      "hinglish_expressions": [
+        "Do mahine se aisa ho raha hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [
+        "Kab se hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_urine",
+      "category": "associated_symptom",
+      "value_en": "Urine frequency increased, wakes at night.",
+      "hinglish_expressions": [
+        "Peshaab zyada aata hai, raat ko uthna padta hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "urine",
+        "peshaab"
+      ],
+      "example_questions": [
+        "Peshaab kitna aata hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_thirst",
+      "category": "associated_symptom",
+      "value_en": "Thirst increased.",
+      "hinglish_expressions": [
+        "Pyaas bahut zyada lagti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "thirst",
+        "pyaas"
+      ],
+      "example_questions": [
+        "Pyaas zyada lagti hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_weight",
+      "category": "associated_symptom",
+      "value_en": "Weight reduced without trying.",
+      "hinglish_expressions": [
+        "Wazan bina koshish ke kam ho gaya hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "weight",
+        "wazan"
+      ],
+      "example_questions": [
+        "Wazan kam hua?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_appetite",
+      "category": "associated_symptom",
+      "value_en": "Appetite increased.",
+      "hinglish_expressions": [
+        "Bhookh bhi zyada lagti hai."
+      ],
+      "importance": "medium",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "appetite",
+        "bhookh"
+      ],
+      "example_questions": [
+        "Bhookh kaisi hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_vision",
+      "category": "associated_symptom",
+      "value_en": "Vision sometimes blurry.",
+      "hinglish_expressions": [
+        "Kabhi kabhi dhundla dikhta hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "vision",
+        "dhundla"
+      ],
+      "example_questions": [
+        "Dhundla dikhta hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_family",
+      "category": "family_history",
+      "value_en": "Father had sugar problem.",
+      "hinglish_expressions": [
+        "Papa ko sugar ki problem thi."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "family_history",
+        "papa"
+      ],
+      "example_questions": [
+        "Ghar mein sugar hai kisi ko?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_medication",
+      "category": "medication",
+      "value_en": "No regular medicine.",
+      "hinglish_expressions": [
+        "Roz ki koi dawai nahi leta."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "medication",
+        "dawai"
+      ],
+      "example_questions": [
+        "Dawai lete ho?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_infection",
+      "category": "associated_symptom",
+      "value_en": "Frequent skin boils recently.",
+      "hinglish_expressions": [
+        "Aaj kal phode phansi zyada ho rahe hain."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "infection",
+        "phode"
+      ],
+      "example_questions": [
+        "Phode hote hain?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_vomiting",
+      "category": "negative_finding",
+      "value_en": "No vomiting or stomach pain.",
+      "hinglish_expressions": [
+        "Ulti ya pet dard nahi hai."
+      ],
+      "importance": "medium",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "vomiting",
+        "ulti"
+      ],
+      "example_questions": [
+        "Ulti hui?"
+      ],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Kab se hai?"
+      ],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_urine_thirst",
+      "topic": "urine and thirst",
+      "why_it_matters": "Core symptoms",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Peshaab aur pyaas?"
+      ],
+      "linked_fact_ids": [
+        "f02_urine",
+        "f03_thirst"
+      ]
+    },
+    {
+      "rubric_id": "r03_weight",
+      "topic": "weight loss",
+      "why_it_matters": "Red flag",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Wazan kam hua?"
+      ],
+      "linked_fact_ids": [
+        "f04_weight"
+      ]
+    },
+    {
+      "rubric_id": "r04_vision",
+      "topic": "vision",
+      "why_it_matters": "Complication clue",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Dhundla dikhta hai?"
+      ],
+      "linked_fact_ids": [
+        "f06_vision"
+      ]
+    },
+    {
+      "rubric_id": "r05_family",
+      "topic": "family history medication",
+      "why_it_matters": "Risk history",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [
+        "Ghar mein sugar?"
+      ],
+      "linked_fact_ids": [
+        "f07_family",
+        "f08_medication"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

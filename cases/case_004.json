@@ -1,0 +1,292 @@
+{
+  "case_id": "case_004",
+  "version": "0.1.0",
+  "title": "Headache with vomiting",
+  "specialty": "general_medicine",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Anjali",
+    "age_group": "25-35",
+    "persona": "teacher, light sensitive",
+    "emotional_tone": "worried but cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, sir mein bahut dard ho raha hai.",
+    "english_gloss": "Severe headache"
+  },
+  "hidden": {
+    "diagnosis_label": "possible migraine pattern for examiner only",
+    "never_reveal_terms": [
+      "migraine",
+      "brain tumor",
+      "MRI",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Headache since yesterday evening.",
+      "hinglish_expressions": [
+        "Kal shaam se sir dard hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration",
+        "onset"
+      ],
+      "example_questions": [
+        "Kab se sir dard hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_location",
+      "category": "location",
+      "value_en": "Pain on one side of head.",
+      "hinglish_expressions": [
+        "Sir ke ek side mein zyada dard hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "location",
+        "side"
+      ],
+      "example_questions": [
+        "Kis side dard hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_vomiting",
+      "category": "associated_symptom",
+      "value_en": "Vomited once in morning.",
+      "hinglish_expressions": [
+        "Subah ek baar ulti hui thi."
+      ],
+      "importance": "critical",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "vomiting",
+        "ulti"
+      ],
+      "example_questions": [
+        "Ulti hui?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_light",
+      "category": "associated_symptom",
+      "value_en": "Light and noise worsen headache.",
+      "hinglish_expressions": [
+        "Roshni aur shor se dard badhta hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "light",
+        "noise",
+        "badhta"
+      ],
+      "example_questions": [
+        "Roshni se badhta hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_vision",
+      "category": "negative_finding",
+      "value_en": "No double vision or weakness.",
+      "hinglish_expressions": [
+        "Dikhne mein double nahi hai, kamzori bhi nahi hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "vision",
+        "weakness"
+      ],
+      "example_questions": [
+        "Dikhne mein problem hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_fever",
+      "category": "negative_finding",
+      "value_en": "No fever.",
+      "hinglish_expressions": [
+        "Bukhar nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "fever",
+        "bukhar"
+      ],
+      "example_questions": [
+        "Bukhar hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_medication",
+      "category": "medication",
+      "value_en": "Took painkiller, little relief.",
+      "hinglish_expressions": [
+        "Dard ki goli li thi, zyada farak nahi pada."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "medication",
+        "goli"
+      ],
+      "example_questions": [
+        "Goli li?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_past_history",
+      "category": "past_history",
+      "value_en": "Similar headaches before, less severe.",
+      "hinglish_expressions": [
+        "Pehle bhi aise sir dard hue hain, kam tez the."
+      ],
+      "importance": "high",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "past_history",
+        "pehle"
+      ],
+      "example_questions": [
+        "Pehle aisa hua hai?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_sleep",
+      "category": "associated_symptom",
+      "value_en": "Sleep was poor last night.",
+      "hinglish_expressions": [
+        "Kal raat neend theek nahi aayi."
+      ],
+      "importance": "medium",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "sleep",
+        "neend"
+      ],
+      "example_questions": [
+        "Neend kaisi thi?"
+      ],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_red_flag",
+      "category": "red_flag",
+      "value_en": "Pain is severe and increasing.",
+      "hinglish_expressions": [
+        "Dard bahut tez hai aur badh raha hai."
+      ],
+      "importance": "critical",
+      "reveal_policy": "only_if_directly_asked",
+      "trigger_topics": [
+        "severity",
+        "red_flag"
+      ],
+      "example_questions": [
+        "Dard kitna tez hai?"
+      ],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Kab se hai?"
+      ],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_location",
+      "topic": "location",
+      "why_it_matters": "Headache pattern",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Kis side hai?"
+      ],
+      "linked_fact_ids": [
+        "f02_location"
+      ]
+    },
+    {
+      "rubric_id": "r03_vomiting",
+      "topic": "vomiting",
+      "why_it_matters": "Associated symptom",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Ulti hui?"
+      ],
+      "linked_fact_ids": [
+        "f03_vomiting"
+      ]
+    },
+    {
+      "rubric_id": "r04_vision",
+      "topic": "vision weakness",
+      "why_it_matters": "Red flags",
+      "weight": 1.5,
+      "critical": true,
+      "acceptable_question_examples": [
+        "Dikhne mein problem?"
+      ],
+      "linked_fact_ids": [
+        "f05_vision"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "past episodes medication",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [
+        "Pehle hua hai?"
+      ],
+      "linked_fact_ids": [
+        "f08_past_history",
+        "f07_medication"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}
