@@ -1,5 +1,8 @@
 import os
-import httpx
+try:
+    import httpx
+except ImportError:
+    httpx = None
 
 from .patient import mock_patient_reply
 
