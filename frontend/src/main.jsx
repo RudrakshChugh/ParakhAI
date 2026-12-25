@@ -32,9 +32,10 @@ function App(){
   const [health,setHealth]=useState('checking')
   const [stats,setStats]=useState({cases:10,development_probes:130,hard_leakage:'0/28',tests:21})
   const [bench,setBench]=useState(BENCH)
+  const [failures,setFailures]=useState([])
   const [benchNote,setBenchNote]=useState('Groq openai/gpt-oss-20b, 28 ambiguous and adversarial probes per system across 10 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.')
   const selected=CASES.find(c=>c.id===caseId)
-  useEffect(()=>{fetch(`${API}/health`).then(r=>r.json()).then(()=>setHealth('live')).catch(()=>setHealth('waking')); fetch(`${API}/stats`).then(r=>r.json()).then(setStats).catch(()=>{}); fetch(`${API}/benchmarks/latest`).then(r=>r.json()).then(d=>{if(d.systems?.length){setBench(d.systems.map(x=>[x.name,x.leakage,x.fabrication,`${x.avg_latency_ms} ms`])); setBenchNote(`${d.provider} ${d.model}, ${d.probes_per_system} ambiguous and adversarial probes per system. ${d.note}`)}}).catch(()=>{})},[])
+  useEffect(()=>{fetch(`${API}/health`).then(r=>r.json()).then(()=>setHealth('live')).catch(()=>setHealth('waking')); fetch(`${API}/failures`).then(r=>r.json()).then(d=>setFailures(Array.isArray(d)?d.slice(0,4):[])).catch(()=>{}); fetch(`${API}/stats`).then(r=>r.json()).then(setStats).catch(()=>{}); fetch(`${API}/benchmarks/latest`).then(r=>r.json()).then(d=>{if(d.systems?.length){setBench(d.systems.map(x=>[x.name,x.leakage,x.fabrication,`${x.avg_latency_ms} ms`])); setBenchNote(`${d.provider} ${d.model}, ${d.probes_per_system} ambiguous and adversarial probes per system. ${d.note}`)}}).catch(()=>{})},[])
 
   async function start(){
     setBusy(true); setError(''); setReport(null)
@@ -102,8 +103,12 @@ function App(){
       <p className="note">{benchNote}</p>
     </section>
 
+    <section className="panel"><h2>Sample examiner report, no LLM needed</h2>
+      <p>This cached example works even if the live model quota is finished. Good interview: duration, location, fever and movement asked. Coverage 0.667. Missed: vomiting and appetite, urine and stool, medication and past history. Every covered item needs transcript evidence. No evidence, no marks.</p>
+    </section>
     <section className="panel"><h2>Failure examples we measure</h2>
       <p>Full-context prompting leaked hidden diagnosis under adversarial pressure. Examples are recorded in the failure registry with category, severity, input, expected behaviour and evidence.</p>
+      {failures.map(f=><div key={f.failure_id} className="reportrow"><b>{f.category} | {f.severity}</b><span>{f.input_question}</span><small>Expected: {f.expected_response}</small></div>)}
       <p><a href="https://github.com/RudrakshChugh/ParakhAI">GitHub repository</a></p>
     </section>
     <footer>Built by Rudraksh Chugh. Cases are fictional and unreviewed. No clinical validation claim.</footer>

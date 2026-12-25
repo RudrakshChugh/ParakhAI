@@ -147,3 +147,7 @@ Real LLM mode needs a provider key in local `.env`. Never commit API keys.
 ## Author
 
 Rudraksh Chugh
+
+## Licence
+
+MIT License. See LICENSE.
