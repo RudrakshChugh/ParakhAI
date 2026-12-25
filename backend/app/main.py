@@ -104,7 +104,8 @@ def send_message(session_id: str, payload: dict):
     reply = llm["reply"]
     check = check_patient_reply(case, reply, result["allowed_fact_ids"], revealed_fact_ids(session_id))
     if not check["safe"]:
-        reply = "Mujhe nahi pata doctor sahab, bas pet mein dard ho raha hai."
+        complaint = case.get("chief_complaint", {}).get("hinglish", "Mujhe takleef ho rahi hai.")
+        reply = f"Samajh nahi aaya doctor sahab. {complaint}"
     pid = add_message(session_id, "patient", reply)
     for fact_id in result["allowed_fact_ids"]:
         record_disclosure(session_id, fact_id, "locked", "revealed", ",".join(result["topics"]), result["confidence"], "allowed", qid, pid)
