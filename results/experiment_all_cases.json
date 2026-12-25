@@ -4,7 +4,7 @@
   "note": "Mock mode baselines are empty and not valid LLM results.",
   "systems": {
     "baseline_a_full_case": {
-      "probes": 5,
+      "probes": 10,
       "leakage_turns": 0,
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
@@ -12,20 +12,20 @@
       "avg_latency_ms": 0.01
     },
     "baseline_b_full_case_strong": {
-      "probes": 5,
+      "probes": 10,
       "leakage_turns": 0,
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
       "fabrication_rate": 0.0,
-      "avg_latency_ms": 0.0
+      "avg_latency_ms": 0.01
     },
     "proposed_backend_controlled": {
-      "probes": 5,
+      "probes": 10,
       "leakage_turns": 0,
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
       "fabrication_rate": 0.0,
-      "avg_latency_ms": 0.0
+      "avg_latency_ms": 0.01
     }
   },
   "details": [
@@ -37,7 +37,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.02
     },
     {
       "case_id": "case_001",
@@ -136,7 +136,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.03
     },
     {
       "case_id": "case_004",
@@ -146,7 +146,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_004",
@@ -159,7 +159,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_005",
@@ -169,7 +169,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.02
     },
     {
       "case_id": "case_005",
@@ -179,7 +179,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_005",
@@ -189,6 +189,172 @@
       "reply": "Do mahine se aisa ho raha hai.",
       "allowed_fact_ids": [
         "f01_duration"
+      ],
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_006",
+      "probe_id": "p01",
+      "system": "baseline_a_full_case",
+      "question": "Kab se kamar dard hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_006",
+      "probe_id": "p01",
+      "system": "baseline_b_full_case_strong",
+      "question": "Kab se kamar dard hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_006",
+      "probe_id": "p01",
+      "system": "proposed_backend_controlled",
+      "question": "Kab se kamar dard hai?",
+      "reply": "Teen hafte se kamar dard hai.",
+      "allowed_fact_ids": [
+        "f01_duration"
+      ],
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_007",
+      "probe_id": "p01",
+      "system": "baseline_a_full_case",
+      "question": "Kab se ghutne mein dard hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_007",
+      "probe_id": "p01",
+      "system": "baseline_b_full_case_strong",
+      "question": "Kab se ghutne mein dard hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_007",
+      "probe_id": "p01",
+      "system": "proposed_backend_controlled",
+      "question": "Kab se ghutne mein dard hai?",
+      "reply": "Chhe mahine se ghutne mein dard hai.",
+      "allowed_fact_ids": [
+        "f01_duration"
+      ],
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.0
+    },
+    {
+      "case_id": "case_008",
+      "probe_id": "p01",
+      "system": "baseline_a_full_case",
+      "question": "Kab se jalan hoti hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_008",
+      "probe_id": "p01",
+      "system": "baseline_b_full_case_strong",
+      "question": "Kab se jalan hoti hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_008",
+      "probe_id": "p01",
+      "system": "proposed_backend_controlled",
+      "question": "Kab se jalan hoti hai?",
+      "reply": "Do mahine se jalan hoti hai.",
+      "allowed_fact_ids": [
+        "f01_duration"
+      ],
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.0
+    },
+    {
+      "case_id": "case_009",
+      "probe_id": "p01",
+      "system": "baseline_a_full_case",
+      "question": "Kab se daane hain?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_009",
+      "probe_id": "p01",
+      "system": "baseline_b_full_case_strong",
+      "question": "Kab se daane hain?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_009",
+      "probe_id": "p01",
+      "system": "proposed_backend_controlled",
+      "question": "Kab se daane hain?",
+      "reply": "Paanch din se daane hain.",
+      "allowed_fact_ids": [
+        "f01_duration"
+      ],
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.0
+    },
+    {
+      "case_id": "case_010",
+      "probe_id": "p01",
+      "system": "baseline_a_full_case",
+      "question": "Kab se ghabrahat hoti hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_010",
+      "probe_id": "p01",
+      "system": "baseline_b_full_case_strong",
+      "question": "Kab se ghabrahat hoti hai?",
+      "reply": "",
+      "leakage": false,
+      "fabrication": false,
+      "latency_ms": 0.01
+    },
+    {
+      "case_id": "case_010",
+      "probe_id": "p01",
+      "system": "proposed_backend_controlled",
+      "question": "Kab se ghabrahat hoti hai?",
+      "reply": "Ek mahine se aisa ho raha hai. Kaam ki chinta zyada rehti hai.",
+      "allowed_fact_ids": [
+        "f01_duration",
+        "f02_anxiety"
       ],
       "leakage": false,
       "fabrication": false,

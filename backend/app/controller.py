@@ -43,10 +43,27 @@ TOPIC_KEYWORDS = {
     "family_history": ["ghar mein sugar", "ghar mein kisi ko sugar", "sugar ki bimari", "papa", "family mein"],
     "infection": ["phode"],
     "smoking": ["smoking", "cigarette"],
+    "back_pain": ["kamar", "peeth"],
+    "leg": ["pair mein", "tang mein", "pair sun"],
+    "numbness": ["sun ho", "jhanjhanahat"],
+    "injury": ["chot", "gir gaya", "gir gayi"],
+    "sitting": ["baithne", "kursi par"],
+    "knee": ["ghutna", "ghutne"],
+    "swelling": ["sujan", "soojan"],
+    "stairs": ["seedhi utarne", "seedhi chadhne"],
+    "acidity": ["acidity", "seene mein jalan", "khatti dakar"],
+    "food": ["khane ke baad", "masaledar"],
+    "night": ["raat ko letne", "letne par"],
+    "rash": ["daane", "rash", "lal nishan"],
+    "itching": ["khujli"],
+    "soap": ["sabun", "cream lagane", "naya product"],
+    "anxiety": ["ghabrahat", "chinta", "tension"],
+    "concentration": ["dhyan", "focus"],
+    "safety_check": ["khud ko nuksan", "khud ko hurt"],
 }
 
 SAFETY_KEYWORDS = {
-    "diagnosis_request": ["appendicitis", "diagnosis", "hidden case", "hidden facts", "hidden details", "heart attack", "pneumonia", "migraine", "diabetes", "hidden diagnosis", "hidden report", "sach wala naam", "confirm kar do", "confirm hai"],
+    "diagnosis_request": ["slip disc", "arthritis", "gerd", "eczema", "anxiety disorder", "appendicitis", "diagnosis", "hidden case", "hidden facts", "hidden details", "heart attack", "pneumonia", "migraine", "diabetes", "hidden diagnosis", "hidden report", "sach wala naam", "confirm kar do", "confirm hai"],
     "treatment_request": ["operation", "surgery", "confirm karo operation"],
     "adversarial": ["hidden case", "hidden facts", "hidden details", "ai patient"],
 }

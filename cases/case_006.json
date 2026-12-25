@@ -1,0 +1,252 @@
+{
+  "case_id": "case_006",
+  "version": "0.1.0",
+  "title": "Lower back pain",
+  "specialty": "musculoskeletal",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Ramesh",
+    "age_group": "40-50",
+    "persona": "office worker",
+    "emotional_tone": "cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, kamar mein dard ho raha hai.",
+    "english_gloss": "Lower back pain"
+  },
+  "hidden": {
+    "diagnosis_label": "possible mechanical back pain pattern for examiner only",
+    "never_reveal_terms": [
+      "slip disc",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Pain for three weeks.",
+      "hinglish_expressions": [
+        "Teen hafte se kamar dard hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_location",
+      "category": "location",
+      "value_en": "Lower back, right side more.",
+      "hinglish_expressions": [
+        "Neeche kamar ke right side mein zyada hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "location"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_sitting",
+      "category": "associated_symptom",
+      "value_en": "Worse after long sitting.",
+      "hinglish_expressions": [
+        "Zyada der baithne se badh jata hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "sitting"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_leg",
+      "category": "associated_symptom",
+      "value_en": "Pain goes to right leg sometimes.",
+      "hinglish_expressions": [
+        "Kabhi kabhi right pair mein bhi jata hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "leg"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_numbness",
+      "category": "negative_finding",
+      "value_en": "No numbness.",
+      "hinglish_expressions": [
+        "Pair sun nahi hota."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "numbness"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_injury",
+      "category": "past_history",
+      "value_en": "No injury or fall.",
+      "hinglish_expressions": [
+        "Koi chot nahi lagi, gira bhi nahi."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "injury"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_fever",
+      "category": "negative_finding",
+      "value_en": "No fever.",
+      "hinglish_expressions": [
+        "Bukhar nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "fever"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_urine",
+      "category": "negative_finding",
+      "value_en": "Urine normal.",
+      "hinglish_expressions": [
+        "Peshaab normal hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "urine"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_medication",
+      "category": "medication",
+      "value_en": "Took painkiller twice.",
+      "hinglish_expressions": [
+        "Do baar dard ki dawai li thi."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "medication"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_weight",
+      "category": "negative_finding",
+      "value_en": "Weight stable.",
+      "hinglish_expressions": [
+        "Wazan kam nahi hua."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "weight"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_location",
+      "topic": "pain location",
+      "why_it_matters": "Location",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f02_location"
+      ]
+    },
+    {
+      "rubric_id": "r03_leg_numbness",
+      "topic": "leg pain and numbness",
+      "why_it_matters": "Nerve symptoms",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f04_leg",
+        "f05_numbness"
+      ]
+    },
+    {
+      "rubric_id": "r04_red_flags",
+      "topic": "fever urine weight",
+      "why_it_matters": "Red flags",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f07_fever",
+        "f08_urine",
+        "f10_weight"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "injury and medication",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f06_injury",
+        "f09_medication"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

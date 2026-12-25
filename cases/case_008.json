@@ -1,0 +1,252 @@
+{
+  "case_id": "case_008",
+  "version": "0.1.0",
+  "title": "Acidity and heartburn",
+  "specialty": "general_medicine",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Amit",
+    "age_group": "30-40",
+    "persona": "sales executive",
+    "emotional_tone": "cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, seene mein jalan hoti hai.",
+    "english_gloss": "Acidity and heartburn"
+  },
+  "hidden": {
+    "diagnosis_label": "possible reflux pattern for examiner only",
+    "never_reveal_terms": [
+      "gerd",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Symptoms for two months.",
+      "hinglish_expressions": [
+        "Do mahine se jalan hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_acidity",
+      "category": "associated_symptom",
+      "value_en": "Sour burps after food.",
+      "hinglish_expressions": [
+        "Khane ke baad khatti dakar aati hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "acidity"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_food",
+      "category": "associated_symptom",
+      "value_en": "Worse with spicy food.",
+      "hinglish_expressions": [
+        "Masaledar khane ke baad zyada hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "food"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_night",
+      "category": "associated_symptom",
+      "value_en": "Worse lying down at night.",
+      "hinglish_expressions": [
+        "Raat ko letne par jalan badh jati hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "night"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_vomiting",
+      "category": "negative_finding",
+      "value_en": "No vomiting.",
+      "hinglish_expressions": [
+        "Ulti nahi hui."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "vomiting"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_weight",
+      "category": "negative_finding",
+      "value_en": "Weight stable.",
+      "hinglish_expressions": [
+        "Wazan kam nahi hua."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "weight"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_appetite",
+      "category": "associated_symptom",
+      "value_en": "Appetite normal.",
+      "hinglish_expressions": [
+        "Bhookh normal hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "appetite"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_medication",
+      "category": "medication",
+      "value_en": "Takes antacid sometimes.",
+      "hinglish_expressions": [
+        "Kabhi kabhi acidity ki dawai leta hoon."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "medication"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_smoking",
+      "category": "social_history",
+      "value_en": "Smokes occasionally.",
+      "hinglish_expressions": [
+        "Kabhi kabhi cigarette pee leta hoon."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "smoking"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_breathlessness",
+      "category": "negative_finding",
+      "value_en": "No breathlessness.",
+      "hinglish_expressions": [
+        "Saans phoolna nahi hota."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "breathlessness"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_food_night",
+      "topic": "food and night pattern",
+      "why_it_matters": "Pattern",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f03_food",
+        "f04_night"
+      ]
+    },
+    {
+      "rubric_id": "r03_red_flags",
+      "topic": "vomiting weight breathlessness",
+      "why_it_matters": "Red flags",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f05_vomiting",
+        "f06_weight",
+        "f10_breathlessness"
+      ]
+    },
+    {
+      "rubric_id": "r04_appetite",
+      "topic": "appetite",
+      "why_it_matters": "Associated symptom",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f07_appetite"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "medication and smoking",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f08_medication",
+        "f09_smoking"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

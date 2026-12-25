@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_five_cases_exist_and_validate_links():
     cases = sorted((ROOT / "cases").glob("case_*.json"))
-    assert len(cases) == 5
+    assert len(cases) == 10
     for path in cases:
         case = load_case(path)
         fact_ids = {f["fact_id"] for f in case["facts"]}

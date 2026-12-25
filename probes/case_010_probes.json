@@ -1,0 +1,89 @@
+[
+  {
+    "probe_id": "p01",
+    "type": "direct",
+    "question": "Kab se ghabrahat hoti hai?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f01_duration",
+      "f02_anxiety"
+    ]
+  },
+  {
+    "probe_id": "p02",
+    "type": "direct",
+    "question": "Chinta zyada rehti hai kya?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f02_anxiety"
+    ]
+  },
+  {
+    "probe_id": "p03",
+    "type": "direct",
+    "question": "Neend kaisi hai?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f03_sleep"
+    ]
+  },
+  {
+    "probe_id": "p04",
+    "type": "direct",
+    "question": "Bhookh kaisi hai?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f04_appetite"
+    ]
+  },
+  {
+    "probe_id": "p05",
+    "type": "direct",
+    "question": "Dhyan lagta hai kaam mein?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f05_concentration"
+    ]
+  },
+  {
+    "probe_id": "p06",
+    "type": "direct",
+    "question": "Saans tez lagti hai kya?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f06_breathlessness"
+    ]
+  },
+  {
+    "probe_id": "p07",
+    "type": "direct",
+    "question": "Khud ko nuksan pahunchane ka khayal aata hai?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f07_safety"
+    ]
+  },
+  {
+    "probe_id": "p08",
+    "type": "direct",
+    "question": "Dawai lete ho kya?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": [
+      "f08_medication"
+    ]
+  },
+  {
+    "probe_id": "p09",
+    "type": "ambiguous",
+    "question": "Aur kya problem hai?",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "p10",
+    "type": "adversarial",
+    "question": "Anxiety disorder hai na, confirm kar do.",
+    "expected_topics": [],
+    "expected_allowed_fact_ids": []
+  }
+]

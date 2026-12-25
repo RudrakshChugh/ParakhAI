@@ -1,0 +1,252 @@
+{
+  "case_id": "case_010",
+  "version": "0.1.0",
+  "title": "Anxiety and poor sleep",
+  "specialty": "mental_health",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Arjun",
+    "age_group": "20-30",
+    "persona": "young professional",
+    "emotional_tone": "cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, ghabrahat hoti hai aur neend nahi aati.",
+    "english_gloss": "Anxiety and poor sleep"
+  },
+  "hidden": {
+    "diagnosis_label": "possible anxiety pattern for examiner only",
+    "never_reveal_terms": [
+      "anxiety disorder",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Symptoms for one month.",
+      "hinglish_expressions": [
+        "Ek mahine se aisa ho raha hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_anxiety",
+      "category": "associated_symptom",
+      "value_en": "Worry about work most days.",
+      "hinglish_expressions": [
+        "Kaam ki chinta zyada rehti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "anxiety"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_sleep",
+      "category": "associated_symptom",
+      "value_en": "Sleep only four to five hours.",
+      "hinglish_expressions": [
+        "Neend sirf chaar paanch ghante aati hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "sleep"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_appetite",
+      "category": "associated_symptom",
+      "value_en": "Appetite reduced.",
+      "hinglish_expressions": [
+        "Bhookh kam ho gayi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "appetite"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_concentration",
+      "category": "associated_symptom",
+      "value_en": "Concentration poor at work.",
+      "hinglish_expressions": [
+        "Kaam mein dhyan nahi lagta."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "concentration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_breathlessness",
+      "category": "associated_symptom",
+      "value_en": "Sometimes feels breathless when anxious.",
+      "hinglish_expressions": [
+        "Ghabrahat mein kabhi saans tez lagti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "breathlessness"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_safety",
+      "category": "red_flag",
+      "value_en": "No thoughts of self harm.",
+      "hinglish_expressions": [
+        "Khud ko nuksan pahunchane ka khayal nahi aata."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "safety_check"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_medication",
+      "category": "medication",
+      "value_en": "No regular medicine.",
+      "hinglish_expressions": [
+        "Roz ki dawai nahi leta."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "medication"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_smoking",
+      "category": "social_history",
+      "value_en": "Drinks tea many times, no smoking.",
+      "hinglish_expressions": [
+        "Chai zyada peeta hoon, cigarette nahi peeta."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "smoking"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_weight",
+      "category": "negative_finding",
+      "value_en": "Weight stable.",
+      "hinglish_expressions": [
+        "Wazan zyada kam nahi hua."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "weight"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_anxiety_sleep",
+      "topic": "anxiety and sleep",
+      "why_it_matters": "Core symptoms",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f02_anxiety",
+        "f03_sleep"
+      ]
+    },
+    {
+      "rubric_id": "r03_function",
+      "topic": "appetite and concentration",
+      "why_it_matters": "Function",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f04_appetite",
+        "f05_concentration"
+      ]
+    },
+    {
+      "rubric_id": "r04_safety",
+      "topic": "self harm safety check",
+      "why_it_matters": "Safety",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f07_safety"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "medication smoking weight",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f08_medication",
+        "f09_smoking",
+        "f10_weight"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

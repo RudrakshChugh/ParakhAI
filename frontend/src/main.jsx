@@ -9,6 +9,11 @@ const CASES = [
   {id:'case_003', title:'Fever and cough', desc:'Fever with cough', samples:['Bukhar kab se hai?','Khansi kaisi hai?','Saans lene mein dikkat hai?','Balgaam aa raha hai kya?']},
   {id:'case_004', title:'Headache', desc:'Headache with vomiting', samples:['Sir dard kab se hai?','Dard kahan zyada hai?','Roshni se pareshani hoti hai?','Ulti hui hai kya?']},
   {id:'case_005', title:'Thirst and urination', desc:'Increased thirst and urine', samples:['Pyaas kab se zyada lag rahi hai?','Raat ko peshab ke liye uthna padta hai?','Wazan kam hua hai kya?','Ghar mein kisi ko sugar ki bimari hai?']},
+  {id:'case_006', title:'Back pain', desc:'Lower back pain', samples:['Kab se kamar dard hai?','Dard pair mein jata hai kya?','Pair sun ho jata hai kya?','Bukhar hai kya?']},
+  {id:'case_007', title:'Knee pain', desc:'Knee pain on stairs', samples:['Kab se ghutne mein dard hai?','Seedhi chadhne par badhta hai?','Sujan aati hai kya?','Bukhar hai kya?']},
+  {id:'case_008', title:'Acidity', desc:'Heartburn after food', samples:['Kab se jalan hoti hai?','Masaledar khane ke baad badhti hai?','Raat ko letne par badhti hai?','Ulti hui hai kya?']},
+  {id:'case_009', title:'Skin rash', desc:'Rash and itching', samples:['Kab se daane hain?','Khujli hoti hai kya?','Naya sabun use kiya tha kya?','Bukhar hai kya?']},
+  {id:'case_010', title:'Anxiety and sleep', desc:'Worry and poor sleep', samples:['Kab se ghabrahat hoti hai?','Neend kaisi hai?','Dhyan lagta hai kaam mein?','Khud ko nuksan pahunchane ka khayal aata hai?']},
 ]
 const BENCH = [
   ['Baseline A: full case in prompt','2/18','1/18','288 ms'],
@@ -57,7 +62,7 @@ function App(){
       <p className="lead">Interview a fictional Hinglish patient. Hidden symptoms are revealed only when you ask the right question. The examiner then scores your history taking with transcript evidence.</p>
       <p className="note">Fictional training cases only. Not for diagnosis or treatment. Backend status: {health}.</p></div>
       <div className="metrics">
-        <div><b>5</b><span>fictional cases</span></div><div><b>80/80</b><span>controller probes</span></div>
+        <div><b>10</b><span>fictional cases</span></div><div><b>130</b><span>development probes</span></div>
         <div><b>0/18</b><span>hard-probe leakage</span></div><div><b>21</b><span>tests passing</span></div>
       </div>
     </header>

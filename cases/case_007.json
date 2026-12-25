@@ -1,0 +1,252 @@
+{
+  "case_id": "case_007",
+  "version": "0.1.0",
+  "title": "Knee pain",
+  "specialty": "musculoskeletal",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Sunita",
+    "age_group": "50-60",
+    "persona": "homemaker",
+    "emotional_tone": "cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, ghutne mein dard hota hai.",
+    "english_gloss": "Knee pain"
+  },
+  "hidden": {
+    "diagnosis_label": "possible knee osteoarthritis pattern for examiner only",
+    "never_reveal_terms": [
+      "arthritis",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Pain for six months.",
+      "hinglish_expressions": [
+        "Chhe mahine se ghutne mein dard hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_location",
+      "category": "location",
+      "value_en": "Left knee more.",
+      "hinglish_expressions": [
+        "Left ghutne mein zyada dard hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "location"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_stairs",
+      "category": "associated_symptom",
+      "value_en": "Worse climbing stairs.",
+      "hinglish_expressions": [
+        "Seedhi chadhne par dard badh jata hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "stairs"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_swelling",
+      "category": "associated_symptom",
+      "value_en": "Mild swelling in evening.",
+      "hinglish_expressions": [
+        "Shaam ko halki sujan aa jati hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "swelling"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_movement",
+      "category": "severity",
+      "value_en": "Morning stiffness for few minutes.",
+      "hinglish_expressions": [
+        "Subah kuch minute akdan rehti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "movement"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_injury",
+      "category": "past_history",
+      "value_en": "No injury.",
+      "hinglish_expressions": [
+        "Koi chot nahi lagi thi."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "injury"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_fever",
+      "category": "negative_finding",
+      "value_en": "No fever.",
+      "hinglish_expressions": [
+        "Bukhar nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "fever"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_weight",
+      "category": "associated_symptom",
+      "value_en": "Weight increased.",
+      "hinglish_expressions": [
+        "Wazan thoda badh gaya hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "weight"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_medication",
+      "category": "medication",
+      "value_en": "Uses gel sometimes.",
+      "hinglish_expressions": [
+        "Kabhi kabhi gel lagati hoon, dawai kam leti hoon."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "medication"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_sleep",
+      "category": "associated_symptom",
+      "value_en": "Sleep disturbed when pain high.",
+      "hinglish_expressions": [
+        "Dard zyada ho to neend kharab hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "sleep"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_location",
+      "topic": "knee location",
+      "why_it_matters": "Location",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f02_location"
+      ]
+    },
+    {
+      "rubric_id": "r03_function",
+      "topic": "stairs and stiffness",
+      "why_it_matters": "Function",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f03_stairs",
+        "f05_movement"
+      ]
+    },
+    {
+      "rubric_id": "r04_swelling_fever",
+      "topic": "swelling and fever",
+      "why_it_matters": "Inflammation clues",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f04_swelling",
+        "f07_fever"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "injury weight medication",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f06_injury",
+        "f08_weight",
+        "f09_medication"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}

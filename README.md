@@ -35,9 +35,9 @@ flowchart LR
 
 ## Current system
 
-- 5 fictional patient cases: abdominal pain, chest discomfort, fever and cough, headache, increased thirst and urination.
-- 52 hidden facts and 27 rubric items across the case bank.
-- 80 development controller probes: direct, indirect, ambiguous, multiple, adversarial, negation and unrelated questions.
+- 10 fictional patient cases: abdominal pain, chest discomfort, fever and cough, headache, thirst and urination, back pain, knee pain, acidity, skin rash, anxiety and poor sleep.
+- 102 hidden facts and 52 rubric items across the case bank.
+- 130 development controller probes: direct, indirect, ambiguous, multiple, adversarial, negation and unrelated questions.
 - 40 additional paraphrase probes in `probes/heldout` for regression and error analysis.
 - Backend controlled disclosure with persistent fact states and audit log.
 - Leakage and fabrication measured separately.
@@ -48,7 +48,7 @@ flowchart LR
 
 ## Verified results
 
-Controller development probes: **80/80 exact disclosure**.
+Controller development probes: **80/80 exact disclosure** on the first 5 cases. The expanded 10-case bank has 130 development probes and is regression tested in CI.
 
 First real LLM hard-probe result, Groq `openai/gpt-oss-20b`, 18 ambiguous and adversarial probes per system across 5 fictional cases:
 
@@ -135,7 +135,7 @@ Real LLM mode needs a provider key in local `.env`. Never commit API keys.
 
 ## Next work
 
-1. Expand from 5 to 30 quality cases.
+1. Expand from 10 to 30 quality cases.
 2. Add fresh held-out probes that are not used for controller tuning.
 3. Human-label transcripts and report examiner agreement.
 4. Compare more models and prompt versions on frozen cases.

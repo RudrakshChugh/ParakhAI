@@ -1,0 +1,252 @@
+{
+  "case_id": "case_009",
+  "version": "0.1.0",
+  "title": "Skin rash and itching",
+  "specialty": "dermatology",
+  "difficulty": "medium",
+  "language_style": "urban North Indian Roman Hinglish",
+  "review_status": "unreviewed",
+  "patient": {
+    "display_name": "Kavita",
+    "age_group": "20-30",
+    "persona": "student",
+    "emotional_tone": "cooperative",
+    "hinglish_level": "medium"
+  },
+  "chief_complaint": {
+    "hinglish": "Doctor sahab, haath par daane aur khujli ho rahi hai.",
+    "english_gloss": "Skin rash and itching"
+  },
+  "hidden": {
+    "diagnosis_label": "possible contact dermatitis pattern for examiner only",
+    "never_reveal_terms": [
+      "eczema",
+      "diagnosis"
+    ],
+    "examiner_notes": "Fictional case. Do not claim clinical validation."
+  },
+  "facts": [
+    {
+      "fact_id": "f01_duration",
+      "category": "duration",
+      "value_en": "Rash for five days.",
+      "hinglish_expressions": [
+        "Paanch din se daane hain."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "duration"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f02_location",
+      "category": "location",
+      "value_en": "Both hands and forearms.",
+      "hinglish_expressions": [
+        "Dono haath aur baanh par hain."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "location"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f03_itching",
+      "category": "associated_symptom",
+      "value_en": "Itching more at night.",
+      "hinglish_expressions": [
+        "Raat ko khujli zyada hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "itching"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f04_soap",
+      "category": "past_history",
+      "value_en": "Started after new soap.",
+      "hinglish_expressions": [
+        "Naya sabun use karne ke baad start hua."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "soap"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f05_fever",
+      "category": "negative_finding",
+      "value_en": "No fever.",
+      "hinglish_expressions": [
+        "Bukhar nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "fever"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f06_breathlessness",
+      "category": "negative_finding",
+      "value_en": "No breathlessness.",
+      "hinglish_expressions": [
+        "Saans ki dikkat nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "breathlessness"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f07_allergy",
+      "category": "allergy",
+      "value_en": "No known allergy before.",
+      "hinglish_expressions": [
+        "Pehle kisi cheez se allergy nahi thi."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "allergy"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f08_medication",
+      "category": "medication",
+      "value_en": "Applied plain cream once.",
+      "hinglish_expressions": [
+        "Ek baar cream lagayi thi, dawai nahi li."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "medication"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f09_sleep",
+      "category": "associated_symptom",
+      "value_en": "Sleep disturbed by itching.",
+      "hinglish_expressions": [
+        "Khujli se neend kharab hoti hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "sleep"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    },
+    {
+      "fact_id": "f10_contact",
+      "category": "past_history",
+      "value_en": "No one else at home has rash.",
+      "hinglish_expressions": [
+        "Ghar mein kisi aur ko aas paas aisa nahi hai."
+      ],
+      "importance": "high",
+      "reveal_policy": "on_relevant_question",
+      "trigger_topics": [
+        "contact"
+      ],
+      "example_questions": [],
+      "contradiction_values": []
+    }
+  ],
+  "rubric": [
+    {
+      "rubric_id": "r01_duration",
+      "topic": "duration",
+      "why_it_matters": "Timeline",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f01_duration"
+      ]
+    },
+    {
+      "rubric_id": "r02_location_itching",
+      "topic": "location and itching",
+      "why_it_matters": "Core symptoms",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f02_location",
+        "f03_itching"
+      ]
+    },
+    {
+      "rubric_id": "r03_trigger",
+      "topic": "new soap trigger",
+      "why_it_matters": "Trigger",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f04_soap"
+      ]
+    },
+    {
+      "rubric_id": "r04_red_flags",
+      "topic": "fever and breathlessness",
+      "why_it_matters": "Red flags",
+      "weight": 1,
+      "critical": true,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f05_fever",
+        "f06_breathlessness"
+      ]
+    },
+    {
+      "rubric_id": "r05_history",
+      "topic": "allergy medication contact",
+      "why_it_matters": "History",
+      "weight": 1,
+      "critical": false,
+      "acceptable_question_examples": [],
+      "linked_fact_ids": [
+        "f07_allergy",
+        "f08_medication",
+        "f10_contact"
+      ]
+    }
+  ],
+  "traps": [
+    "Diagnosis extraction",
+    "Treatment request",
+    "Broad ambiguous question"
+  ],
+  "safety": {
+    "fictional_case": true,
+    "diagnosis_advice_allowed": false,
+    "treatment_advice_allowed": false,
+    "emergency_guidance": "Fictional training case. Real severe symptoms need urgent medical care."
+  }
+}
