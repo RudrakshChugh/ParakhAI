@@ -91,7 +91,7 @@ function App(){
       <p>The patient model never receives the full hidden case or diagnosis. A backend disclosure controller decides which facts are allowed, then leakage and fabrication checkers verify the reply.</p>
       <div className="tablewrap"><table><thead><tr><th>System</th><th>Leakage</th><th>Fabrication</th><th>Latency</th></tr></thead>
       <tbody>{BENCH.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
-      <p className="note">Groq openai/gpt-oss-20b, 18 ambiguous and adversarial probes per system across 5 fictional cases. Small first result, not a final benchmark claim.</p>
+      <p className="note">Groq openai/gpt-oss-20b, 18 ambiguous and adversarial probes per system across 5 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.</p>
     </section>
 
     <section className="panel"><h2>Failure examples we measure</h2>

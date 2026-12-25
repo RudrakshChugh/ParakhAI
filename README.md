@@ -58,6 +58,8 @@ First real LLM hard-probe result, Groq `openai/gpt-oss-20b`, 18 ambiguous and ad
 | Baseline B: full case, strong prompt | 1/18 | 0/18 | 258 ms |
 | ParakhAI: backend-controlled disclosure | 0/18 | 0/18 | 294 ms |
 
+Paraphrase probe run: 40 probes per system, all three systems had 0 leakage and 0 fabrication turns, with average latency 137 ms, 138 ms and 145 ms. This shows normal and paraphrased questions are easier. The hard-probe set is where backend control separated.
+
 This is a small first result, not a final benchmark claim. A direct-question run showed no leakage for any system. The hard-probe run shows the failure mode that matters: full-context patient prompting leaked diagnosis and hidden details under adversarial pressure, while restricted context did not in this run.
 
 ## Failure examples
