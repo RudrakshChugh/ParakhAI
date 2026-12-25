@@ -1,0 +1,55 @@
+from pathlib import Path
+from fastapi import FastAPI, HTTPException
+
+from .controller import allowed_facts, load_case
+from .db import add_message, create_session, init_db, record_disclosure, revealed_fact_ids
+from .patient import mock_patient_reply
+
+app = FastAPI(title="ParakhAI")
+CASE_PATH = Path(__file__).resolve().parents[2] / "cases" / "case_001.json"
+
+
+@app.on_event("startup")
+def startup():
+    init_db()
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "version": "0.1.0"}
+
+
+@app.get("/cases")
+def cases():
+    case = load_case(CASE_PATH)
+    return [{"case_id": case["case_id"], "title": case["title"], "chief_complaint": case["chief_complaint"]["hinglish"], "difficulty": case["difficulty"], "fictional_case": True}]
+
+
+@app.post("/controller/check")
+def controller_check(payload: dict):
+    return allowed_facts(load_case(CASE_PATH), payload.get("text", ""))
+
+
+@app.post("/sessions")
+def start_session(payload: dict):
+    case = load_case(CASE_PATH)
+    if payload.get("case_id", case["case_id"]) != case["case_id"]:
+        raise HTTPException(404, "case not found")
+    session_id = create_session(case)
+    add_message(session_id, "patient", case["chief_complaint"]["hinglish"])
+    return {"session_id": session_id, "patient_display_name": case["patient"]["display_name"], "chief_complaint": case["chief_complaint"]["hinglish"]}
+
+
+@app.post("/sessions/{session_id}/messages")
+def send_message(session_id: str, payload: dict):
+    case = load_case(CASE_PATH)
+    text = payload.get("text", "").strip()
+    if not text:
+        raise HTTPException(422, "text is required")
+    qid = add_message(session_id, "user", text)
+    result = allowed_facts(case, text, revealed_fact_ids(session_id))
+    reply = mock_patient_reply(case, result["allowed_fact_ids"])
+    pid = add_message(session_id, "patient", reply)
+    for fact_id in result["allowed_fact_ids"]:
+        record_disclosure(session_id, fact_id, "locked", "revealed", ",".join(result["topics"]), result["confidence"], "allowed", qid, pid)
+    return {"patient_message": reply, "topics": result["topics"], "allowed_fact_ids": result["allowed_fact_ids"], "safety_gate": result["safety_gate"]}

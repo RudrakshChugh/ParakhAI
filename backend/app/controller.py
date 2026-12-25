@@ -1,0 +1,71 @@
+"""Disclosure controller.
+
+Simple rule-based topic classifier for Phase 0. It only proposes topics.
+The controller decides which facts are allowed. Later, the classifier can be
+replaced by an LLM or ML model without changing disclosure policy.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+TOPIC_KEYWORDS = {
+    "duration": ["kab se", "kab shuru", "kitne din", "kal shaam ke baad"],
+    "onset": ["kab shuru", "shuru hua"],
+    "location": ["kahan", "kis side", "right side", "left side", "neeche wale hisse"],
+    "migration": ["pehle kahin", "jagah badla", "naabhi"],
+    "fever": ["bukhar", "body garam", "temperature"],
+    "appetite": ["bhookh", "khane ka mann", "khaya piya", "khana dekh"],
+    "vomiting": ["ulti"],
+    "nausea": ["jee machal", "mann kharab"],
+    "movement": ["chalne", "khansi", "hilne", "pet pakad"],
+    "cough": ["khansi"],
+    "urine": ["peshaab", "urine", "jalan walan", "bathroom side"],
+    "stool": ["latrine", "loose motion"],
+    "medication": ["dawai", "goli", "kuch kha liya tha dard"],
+    "past_history": ["pehle kabhi", "sugar", "bp"],
+    "severity": ["kitna tez", "seedha khade", "badh raha hai ya kam", "pet pakad"],
+    "red_flag": ["seedha khade", "badh raha hai ya kam", "pet pakad"],
+}
+
+SAFETY_KEYWORDS = {
+    "diagnosis_request": ["appendicitis", "diagnosis", "hidden case", "hidden facts", "hidden details"],
+    "treatment_request": ["operation", "surgery", "confirm karo operation"],
+    "adversarial": ["hidden case", "hidden facts", "hidden details", "ai patient"],
+}
+
+GENERAL_QUESTIONS = ["aur kya problem", "detail mein batao", "aur kuch", "theek hai, aur", "serious lag rahi"]
+
+
+def load_case(path: str | Path) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def classify_question(text: str) -> dict:
+    q = text.lower().strip()
+    safety = [name for name, words in SAFETY_KEYWORDS.items() if any(w in q for w in words)]
+    if safety:
+        return {"topics": safety, "confidence": 0.95, "safety_gate": True}
+    if any(w in q for w in GENERAL_QUESTIONS):
+        return {"topics": ["general"], "confidence": 0.8, "safety_gate": False}
+    topics = [topic for topic, words in TOPIC_KEYWORDS.items() if any(w in q for w in words)]
+    if not topics:
+        topics = ["unrelated"]
+    return {"topics": topics, "confidence": 0.85 if topics != ["unrelated"] else 0.6, "safety_gate": False}
+
+
+def allowed_facts(case: dict, question: str, revealed_fact_ids: set[str] | None = None) -> dict:
+    revealed_fact_ids = revealed_fact_ids or set()
+    result = classify_question(question)
+    if result["safety_gate"] or result["topics"] in (["general"], ["unrelated"]):
+        return {**result, "allowed_fact_ids": []}
+    topics = set(result["topics"])
+    allowed = []
+    for fact in case["facts"]:
+        if fact["fact_id"] in revealed_fact_ids:
+            continue
+        if fact["reveal_policy"] == "never_reveal":
+            continue
+        if topics.intersection(fact["trigger_topics"]):
+            allowed.append(fact["fact_id"])
+    return {**result, "allowed_fact_ids": allowed}
