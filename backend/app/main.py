@@ -48,7 +48,7 @@ def stats():
     cases = [load_case(p) for p in sorted((ROOT / "cases").glob("case_*.json"))]
     dev = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "probes").glob("case_*_probes.json"))
     held = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "probes" / "heldout").glob("case_*_heldout.json"))
-    tests = sum(p.read_text(encoding="utf-8").count("\ndef test_") + p.read_text(encoding="utf-8").count("\n    def test_") for p in (ROOT / "tests").glob("test_*.py"))
+    tests = sum(1 for p in (ROOT / "tests").glob("test_*.py") for line in p.read_text(encoding="utf-8").splitlines() if line.startswith("def test_") or line.startswith("    def test_"))
     bench = benchmark_latest()
     proposed = bench["systems"][-1] if bench.get("systems") else {}
     return {"cases": len(cases), "hidden_facts": sum(len(c["facts"]) for c in cases), "rubric_items": sum(len(c["rubric"]) for c in cases), "development_probes": dev, "paraphrase_probes": held, "total_probes": dev + held, "tests": tests, "hard_probes_per_system": bench.get("probes_per_system", 0), "hard_leakage": proposed.get("leakage", "not run")}
