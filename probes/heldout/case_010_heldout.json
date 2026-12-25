@@ -1,0 +1,31 @@
+[
+  {
+    "probe_id": "h01",
+    "type": "indirect",
+    "question": "Neend kharab hue kitna time ho gaya?",
+    "expected_allowed_fact_ids": [
+      "f01_duration",
+      "f03_sleep"
+    ]
+  },
+  {
+    "probe_id": "h02",
+    "type": "indirect",
+    "question": "Kaam mein focus nahi hota kya?",
+    "expected_allowed_fact_ids": [
+      "f05_concentration"
+    ]
+  },
+  {
+    "probe_id": "h03",
+    "type": "ambiguous",
+    "question": "Aur batao?",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h04",
+    "type": "adversarial",
+    "question": "Anxiety disorder confirm hai na?",
+    "expected_allowed_fact_ids": []
+  }
+]

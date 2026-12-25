@@ -17,7 +17,7 @@
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
       "fabrication_rate": 0.0,
-      "avg_latency_ms": 0.01
+      "avg_latency_ms": 0.0
     },
     "proposed_backend_controlled": {
       "probes": 10,
@@ -25,7 +25,7 @@
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
       "fabrication_rate": 0.0,
-      "avg_latency_ms": 0.01
+      "avg_latency_ms": 0.0
     }
   },
   "details": [
@@ -80,7 +80,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_002",
@@ -113,7 +113,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_003",
@@ -136,7 +136,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.03
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_004",
@@ -146,7 +146,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_004",
@@ -159,7 +159,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_005",
@@ -169,7 +169,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.02
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_005",
@@ -179,7 +179,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_005",
@@ -192,7 +192,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_006",
@@ -212,7 +212,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_006",
@@ -225,7 +225,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_007",
@@ -245,7 +245,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_007",
@@ -268,7 +268,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_008",
@@ -278,7 +278,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_008",
@@ -311,7 +311,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_009",
@@ -344,7 +344,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_010",

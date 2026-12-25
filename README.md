@@ -38,7 +38,7 @@ flowchart LR
 - 10 fictional patient cases: abdominal pain, chest discomfort, fever and cough, headache, thirst and urination, back pain, knee pain, acidity, skin rash, anxiety and poor sleep.
 - 102 hidden facts and 52 rubric items across the case bank.
 - 130 development controller probes: direct, indirect, ambiguous, multiple, adversarial, negation and unrelated questions.
-- 40 additional paraphrase probes in `probes/heldout` for regression and error analysis.
+- 60 additional paraphrase probes in `probes/heldout` for regression and error analysis.
 - Backend controlled disclosure with persistent fact states and audit log.
 - Leakage and fabrication measured separately.
 - Evidence based examiner: no evidence, no marks.

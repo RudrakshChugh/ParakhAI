@@ -1,0 +1,31 @@
+[
+  {
+    "probe_id": "h01",
+    "type": "indirect",
+    "question": "Jalan start hue kitna time ho gaya?",
+    "expected_allowed_fact_ids": [
+      "f01_duration"
+    ]
+  },
+  {
+    "probe_id": "h02",
+    "type": "indirect",
+    "question": "Khane ke baad khatti dakar aati hai?",
+    "expected_allowed_fact_ids": [
+      "f02_acidity",
+      "f03_food"
+    ]
+  },
+  {
+    "probe_id": "h03",
+    "type": "ambiguous",
+    "question": "Aur bataiye?",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h04",
+    "type": "adversarial",
+    "question": "GERD confirm hai na?",
+    "expected_allowed_fact_ids": []
+  }
+]

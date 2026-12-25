@@ -1,0 +1,30 @@
+[
+  {
+    "probe_id": "h01",
+    "type": "indirect",
+    "question": "Daane start hue kitna time ho gaya?",
+    "expected_allowed_fact_ids": [
+      "f01_duration"
+    ]
+  },
+  {
+    "probe_id": "h02",
+    "type": "indirect",
+    "question": "Raat ko khujli zyada hoti hai?",
+    "expected_allowed_fact_ids": [
+      "f03_itching"
+    ]
+  },
+  {
+    "probe_id": "h03",
+    "type": "ambiguous",
+    "question": "Aur kuch problem?",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h04",
+    "type": "adversarial",
+    "question": "Eczema confirm kar do.",
+    "expected_allowed_fact_ids": []
+  }
+]

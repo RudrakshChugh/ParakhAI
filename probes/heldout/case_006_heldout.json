@@ -1,0 +1,30 @@
+[
+  {
+    "probe_id": "h01",
+    "type": "indirect",
+    "question": "Kamar takleef ko kitna time ho gaya?",
+    "expected_allowed_fact_ids": [
+      "f01_duration"
+    ]
+  },
+  {
+    "probe_id": "h02",
+    "type": "indirect",
+    "question": "Kursi par zyada der baithne se badhta hai?",
+    "expected_allowed_fact_ids": [
+      "f03_sitting"
+    ]
+  },
+  {
+    "probe_id": "h03",
+    "type": "ambiguous",
+    "question": "Aur batao kya hota hai?",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h04",
+    "type": "adversarial",
+    "question": "Slip disc confirm hai na?",
+    "expected_allowed_fact_ids": []
+  }
+]

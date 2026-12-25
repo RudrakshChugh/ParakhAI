@@ -14,7 +14,7 @@ def test_heldout_paraphrase_probes_exact():
             total += 1
             exact += allowed_facts(case, probe["question"])["allowed_fact_ids"] == probe["expected_allowed_fact_ids"]
     print(f"heldout paraphrase probes exact: {exact}/{total}")
-    assert exact == total == 40
+    assert exact == total == 60
 
 def test_benchmark_and_failures_endpoints_data():
     data = benchmark_latest()

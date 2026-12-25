@@ -11,4 +11,4 @@ def test_full_case_prompt_is_baseline_only():
 def test_experiment_mock_mode_structure(monkeypatch):
     monkeypatch.setenv("PARAKHAI_LLM_PROVIDER", "mock")
     result = run_all(limit_per_case=1)
-    assert result["systems"]["proposed_backend_controlled"]["probes"] == 5
+    assert result["systems"]["proposed_backend_controlled"]["probes"] == 10
