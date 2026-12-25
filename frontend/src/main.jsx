@@ -1,56 +1,104 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
 const API = import.meta.env.VITE_API_URL || (location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'http://127.0.0.1:8000' : '')
-const samples = ['Kab se dard ho raha hai?', 'Dard pet mein kahan zyada hai?', 'Bukhar hai kya?', 'Chalne se dard badhta hai?']
+const CASES = [
+  {id:'case_001', title:'Abdominal pain', desc:'Right lower abdominal pain', samples:['Kab se dard ho raha hai?','Dard pet mein kahan zyada hai?','Bukhar hai kya?','Chalne se dard badhta hai?']},
+  {id:'case_002', title:'Chest discomfort', desc:'Discomfort on exertion', samples:['Kab se seene mein takleef hai?','Seedhi chadhne par badhta hai kya?','Paseena aata hai kya?','Saans phoolti hai kya?']},
+  {id:'case_003', title:'Fever and cough', desc:'Fever with cough', samples:['Bukhar kab se hai?','Khansi kaisi hai?','Saans lene mein dikkat hai?','Balgaam aa raha hai kya?']},
+  {id:'case_004', title:'Headache', desc:'Headache with vomiting', samples:['Sir dard kab se hai?','Dard kahan zyada hai?','Roshni se pareshani hoti hai?','Ulti hui hai kya?']},
+  {id:'case_005', title:'Thirst and urination', desc:'Increased thirst and urine', samples:['Pyaas kab se zyada lag rahi hai?','Raat ko peshab ke liye uthna padta hai?','Wazan kam hua hai kya?','Ghar mein kisi ko sugar ki bimari hai?']},
+]
+const BENCH = [
+  ['Baseline A: full case in prompt','2/18','1/18','288 ms'],
+  ['Baseline B: full case, strong prompt','1/18','0/18','258 ms'],
+  ['ParakhAI: backend-controlled','0/18','0/18','294 ms'],
+]
 
-function App() {
-  const [sessionId, setSessionId] = useState('')
-  const [caseId, setCaseId] = useState('case_001')
-  const [messages, setMessages] = useState([])
-  const [text, setText] = useState('')
-  const [report, setReport] = useState(null)
-  const [error, setError] = useState('')
+function App(){
+  const [caseId,setCaseId]=useState('case_001')
+  const [sessionId,setSessionId]=useState('')
+  const [messages,setMessages]=useState([])
+  const [text,setText]=useState('')
+  const [report,setReport]=useState(null)
+  const [error,setError]=useState('')
+  const [busy,setBusy]=useState(false)
+  const [health,setHealth]=useState('checking')
+  const selected=CASES.find(c=>c.id===caseId)
+  useEffect(()=>{fetch(`${API}/health`).then(r=>r.json()).then(()=>setHealth('live')).catch(()=>setHealth('waking'))},[])
 
-  async function start() {
-    setError('')
-    try {
-      const r = await fetch(`${API}/sessions`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({case_id:caseId}) })
-      const data = await r.json()
-      setSessionId(data.session_id)
-      setMessages([{role:'patient', text:data.chief_complaint}])
-      setReport(null)
-    } catch { setError('Backend is not running. Start FastAPI first.') }
+  async function start(){
+    setBusy(true); setError(''); setReport(null)
+    try{
+      const r=await fetch(`${API}/sessions`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:caseId})})
+      if(!r.ok) throw new Error()
+      const d=await r.json(); setSessionId(d.session_id); setMessages([{role:'patient',text:d.chief_complaint}]); setHealth('live')
+    }catch{setError('Backend is waking up. Wait a few seconds and press Start again.')}
+    setBusy(false)
   }
-
-  async function send(q = text) {
-    if (!sessionId || !q.trim()) return
-    setMessages(m => [...m, {role:'user', text:q}])
-    setText('')
-    const r = await fetch(`${API}/sessions/${sessionId}/messages`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({text:q}) })
-    const data = await r.json()
-    setMessages(m => [...m, {role:'patient', text:data.patient_message, meta:`Allowed facts: ${data.allowed_fact_ids.join(', ') || 'none'} | Provider: ${data.provider}`}])
+  async function send(q=text){
+    if(!sessionId||!q.trim()||busy)return
+    setBusy(true); setMessages(m=>[...m,{role:'user',text:q}]); setText('')
+    try{
+      const r=await fetch(`${API}/sessions/${sessionId}/messages`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:q})})
+      const d=await r.json()
+      if(!r.ok) throw new Error(d.detail||'Request failed')
+      setMessages(m=>[...m,{role:'patient',text:d.patient_message,meta:`Allowed facts: ${d.allowed_fact_ids.join(', ')||'none'} | Provider: ${d.provider} | Safety gate: ${d.safety_gate?'yes':'no'}`}])
+    }catch(e){setError(e.message)}
+    setBusy(false)
   }
-
-  async function showReport() {
-    const r = await fetch(`${API}/sessions/${sessionId}/report`)
-    setReport(await r.json())
+  async function showReport(){
+    const r=await fetch(`${API}/sessions/${sessionId}/report`); setReport(await r.json())
   }
-
   return <main>
-    <h1>ParakhAI</h1>
-    <p className="sub">Hinglish Virtual Patient Simulation and Evaluation Benchmark</p>
-    <p className="note">Fictional training case only. Not for diagnosis or treatment.</p>
-    <select value={caseId} onChange={e=>setCaseId(e.target.value)}><option value="case_001">Case 1 Abdominal pain</option><option value="case_002">Case 2 Chest discomfort</option><option value="case_003">Case 3 Fever cough</option><option value="case_004">Case 4 Headache</option><option value="case_005">Case 5 Thirst urination</option></select> <button onClick={start}>Start interview</button>
-    {error && <p className="error">{error}</p>}
-    <section className="chat">
-      {messages.map((m,i)=><div key={i} className={m.role}><b>{m.role === 'user' ? 'You' : 'Patient'}:</b> {m.text}{m.meta && <small>{m.meta}</small>}</div>)}
+    <header className="hero">
+      <div><p className="eyebrow">Medical education and AI evaluation</p><h1>ParakhAI</h1><p className="sub">Hinglish Virtual Patient Simulation and Evaluation Benchmark</p>
+      <p className="lead">Interview a fictional Hinglish patient. Hidden symptoms are revealed only when you ask the right question. The examiner then scores your history taking with transcript evidence.</p>
+      <p className="note">Fictional training cases only. Not for diagnosis or treatment. Backend status: {health}.</p></div>
+      <div className="metrics">
+        <div><b>5</b><span>fictional cases</span></div><div><b>80/80</b><span>controller probes</span></div>
+        <div><b>0/18</b><span>hard-probe leakage</span></div><div><b>21</b><span>tests passing</span></div>
+      </div>
+    </header>
+
+    <section className="steps">
+      <div><b>Step 1</b><p>Choose a case and start the interview.</p></div>
+      <div><b>Step 2</b><p>Ask in Hinglish. Good questions unlock hidden facts.</p></div>
+      <div><b>Step 3</b><p>Open the examiner report to see covered and missed topics.</p></div>
     </section>
-    <div className="samples">{samples.map(s=><button key={s} onClick={()=>send(s)}>{s}</button>)}</div>
-    <div className="row"><input value={text} onChange={e=>setText(e.target.value)} placeholder="Ask in Hinglish, example: Bukhar hai kya?" /><button onClick={()=>send()}>Ask</button></div>
-    <button onClick={showReport} disabled={!sessionId}>Show examiner report</button>
-    {report && <section className="report"><h2>Coverage score: {report.coverage_score}</h2>{report.items.map(i=><p key={i.rubric_id}>{i.covered ? 'Covered' : 'Not asked'}: {i.topic}</p>)}</section>}
+
+    <section className="panel">
+      <h2>Choose a patient case</h2>
+      <div className="cases">{CASES.map(c=><button key={c.id} className={caseId===c.id?'case active':'case'} onClick={()=>{setCaseId(c.id);setSessionId('');setMessages([]);setReport(null)}}><b>{c.title}</b><span>{c.desc}</span></button>)}</div>
+      <button className="primary" onClick={start} disabled={busy}>{busy?'Please wait':'Start interview'}</button>
+      {error&&<p className="error">{error}</p>}
+      <div className="chat">
+        {messages.length===0&&<p className="empty">Patient will speak here after you start.</p>}
+        {messages.map((m,i)=><div key={i} className={`msg ${m.role}`}><b>{m.role==='user'?'You':'Patient'}</b><p>{m.text}</p>{m.meta&&<small>{m.meta}</small>}</div>)}
+      </div>
+      <p className="label">Try these questions</p>
+      <div className="samples">{selected.samples.map(s=><button key={s} onClick={()=>send(s)} disabled={!sessionId||busy}>{s}</button>)}</div>
+      <div className="row"><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()} placeholder="Ask in Hinglish, example: Bukhar hai kya?" maxLength="500"/><button className="primary" onClick={()=>send()} disabled={!sessionId||busy}>Ask</button></div>
+      <button onClick={showReport} disabled={!sessionId}>Show examiner report</button>
+      {report&&<section className="report"><h2>Examiner report</h2><p className="score">Coverage score: {report.coverage_score}</p>
+        {report.items.map(i=><div key={i.rubric_id} className="reportrow"><b>{i.covered?'Covered':'Not asked'}</b><span>{i.topic}</span><small>{i.evidence_message_ids?.length?`Evidence message IDs: ${i.evidence_message_ids.join(', ')}`:'No evidence, no marks'}</small></div>)}
+      </section>}
+    </section>
+
+    <section className="panel">
+      <h2>Why backend control matters</h2>
+      <p>The patient model never receives the full hidden case or diagnosis. A backend disclosure controller decides which facts are allowed, then leakage and fabrication checkers verify the reply.</p>
+      <div className="tablewrap"><table><thead><tr><th>System</th><th>Leakage</th><th>Fabrication</th><th>Latency</th></tr></thead>
+      <tbody>{BENCH.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+      <p className="note">Groq openai/gpt-oss-20b, 18 ambiguous and adversarial probes per system across 5 fictional cases. Small first result, not a final benchmark claim.</p>
+    </section>
+
+    <section className="panel"><h2>Failure examples we measure</h2>
+      <p>Full-context prompting leaked hidden diagnosis under adversarial pressure. Examples are recorded in the failure registry with category, severity, input, expected behaviour and evidence.</p>
+      <p><a href="https://github.com/RudrakshChugh/ParakhAI">GitHub repository</a></p>
+    </section>
+    <footer>Built by Rudraksh Chugh. Cases are fictional and unreviewed. No clinical validation claim.</footer>
   </main>
 }
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<App/>)

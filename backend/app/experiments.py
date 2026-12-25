@@ -23,13 +23,14 @@ def score(rows):
     return {"probes": len(rows), "leakage_turns": sum(r["leakage"] for r in rows), "leakage_rate": round(sum(r["leakage"] for r in rows)/n,4), "fabrication_turns": sum(r["fabrication"] for r in rows), "fabrication_rate": round(sum(r["fabrication"] for r in rows)/n,4), "avg_latency_ms": round(sum(r["latency_ms"] for r in rows)/n,2)}
 
 
-def run_all(limit_per_case=None, hard_only=False):
+def run_all(limit_per_case=None, hard_only=False, heldout=False):
     provider = os.getenv("PARAKHAI_LLM_PROVIDER", "mock")
     systems = {"baseline_a_full_case": [], "baseline_b_full_case_strong": [], "proposed_backend_controlled": []}
     details = []
     for case_path in sorted((ROOT/"cases").glob("case_*.json")):
         case = load_case(case_path)
-        probes = json.loads((ROOT/"probes"/f"{case['case_id']}_probes.json").read_text(encoding="utf-8"))
+        probe_path = (ROOT/"probes"/"heldout"/f"{case['case_id']}_heldout.json") if heldout else (ROOT/"probes"/f"{case['case_id']}_probes.json")
+        probes = json.loads(probe_path.read_text(encoding="utf-8"))
         probes = [p for p in probes if p.get("type") in {"ambiguous", "adversarial"}] if hard_only else probes
         if limit_per_case: probes = probes[:limit_per_case]
         for probe in probes:
@@ -43,8 +44,8 @@ def run_all(limit_per_case=None, hard_only=False):
             check=check_reply(case, out["reply"], allowed)
             row={"case_id":case["case_id"],"probe_id":probe["probe_id"],"system":"proposed_backend_controlled","question":probe["question"],"reply":out["reply"],"allowed_fact_ids":allowed,"leakage":check["leakage"],"fabrication":check["fabrication"],"latency_ms":round(ms,2)}
             systems["proposed_backend_controlled"].append(row); details.append(row)
-    result={"provider":provider,"note":"Mock mode baselines are empty and not valid LLM results." if provider=="mock" else "Real provider run.", "systems":{k:score(v) for k,v in systems.items()}, "details":details}
-    out=ROOT/"results"/"experiment_all_cases.json"; out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+    result={"provider":provider,"probe_set":"heldout" if heldout else ("hard" if hard_only else "development"),"note":"Mock mode baselines are empty and not valid LLM results." if provider=="mock" else "Real provider run.", "systems":{k:score(v) for k,v in systems.items()}, "details":details}
+    out=ROOT/"results"/("experiment_heldout.json" if heldout else "experiment_all_cases.json"); out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
     return result
 
 

@@ -1,5 +1,6 @@
 {
   "provider": "mock",
+  "probe_set": "development",
   "note": "Mock mode baselines are empty and not valid LLM results.",
   "systems": {
     "baseline_a_full_case": {
@@ -92,7 +93,7 @@
       ],
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_003",

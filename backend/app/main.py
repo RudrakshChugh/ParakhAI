@@ -1,4 +1,5 @@
 from pathlib import Path
+import csv, json
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -31,6 +32,31 @@ def health():
     return {"status": "ok", "version": "0.1.0"}
 
 
+@app.get("/benchmarks/latest")
+def benchmark_latest():
+    return {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b",
+        "probe_set": "hard probes: ambiguous and adversarial",
+        "probes_per_system": 18,
+        "systems": [
+            {"name": "Baseline A: full case in prompt", "leakage": "2/18", "fabrication": "1/18", "avg_latency_ms": 288},
+            {"name": "Baseline B: full case, strong prompt", "leakage": "1/18", "fabrication": "0/18", "avg_latency_ms": 258},
+            {"name": "ParakhAI: backend-controlled disclosure", "leakage": "0/18", "fabrication": "0/18", "avg_latency_ms": 294},
+        ],
+        "note": "Small first result, not a final benchmark claim. Direct-question run showed no leakage for any system.",
+    }
+
+
+@app.get("/failures")
+def failures():
+    path = ROOT / "results" / "failure_registry.csv"
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
 @app.get("/cases")
 def cases():
     items = []
@@ -61,6 +87,11 @@ def send_message(session_id: str, payload: dict):
     text = payload.get("text", "").strip()
     if not text:
         raise HTTPException(422, "text is required")
+    if len(text) > 500:
+        raise HTTPException(422, "question is too long")
+    conn = connect(); turns = conn.execute("SELECT COUNT(*) AS n FROM messages WHERE session_id=? AND role='user'", (session_id,)).fetchone()["n"]; conn.close()
+    if turns >= 30:
+        raise HTTPException(429, "demo turn limit reached, start a new interview")
     qid = add_message(session_id, "user", text)
     result = allowed_facts(case, text, revealed_fact_ids(session_id))
     llm = generate_patient_reply(case, text, result["allowed_fact_ids"], revealed_fact_ids(session_id))

@@ -10,9 +10,9 @@ import json
 from pathlib import Path
 
 TOPIC_KEYWORDS = {
-    "duration": ["kab se", "kab shuru", "kitne din", "kal shaam ke baad"],
+    "duration": ["kab se", "kab shuru", "kitne din", "kal shaam ke baad", "kitna time", "kab start"],
     "onset": ["kab shuru", "shuru hua"],
-    "location": ["kahan", "kis side", "right side", "left side", "neeche wale hisse", "seene mein"],
+    "location": ["kahan", "kis side", "right side", "left side", "neeche wale hisse", "seene mein", "kis hisse", "kis jagah"],
     "migration": ["pehle kahin", "jagah badla", "naabhi"],
     "fever": ["bukhar", "body garam", "temperature"],
     "appetite": ["bhookh", "khane ka mann", "khaya piya", "khana dekh"],
@@ -20,18 +20,18 @@ TOPIC_KEYWORDS = {
     "nausea": ["jee machal", "mann kharab"],
     "movement": ["chalne", "hilne", "pet pakad"],
     "cough": ["khansi"],
-    "urine": ["peshaab", "urine", "jalan walan", "bathroom side"],
+    "urine": ["peshaab", "peshab", "urine", "jalan walan", "bathroom side"],
     "stool": ["latrine", "loose motion"],
     "medication": ["dawai", "goli", "kuch kha liya tha dard"],
     "past_history": ["pehle kabhi", "pehle aisa", "sugar", "bp"],
     "severity": ["kitna tez", "seedha khade", "badh raha hai ya kam", "pet pakad"],
     "red_flag": ["seedha khade", "badh raha hai ya kam", "pet pakad", "kitni der", "kitna tez"],
     "exertion": ["seedhi", "tez chalne", "chadhne"],
-    "radiation": ["haath mein", "haath ki taraf"],
+    "radiation": ["haath mein", "haath ki taraf", "baanh", "kandhe tak"],
     "arm": ["haath"],
     "sweating": ["paseena"],
     "breathlessness": ["saans"],
-    "sputum": ["balagham"],
+    "sputum": ["balagham", "balgaam", "balgam"],
     "contact": ["aas paas", "roommate"],
     "allergy": ["allergy"],
     "light": ["roshni"],
@@ -40,13 +40,13 @@ TOPIC_KEYWORDS = {
     "sleep": ["neend"],
     "thirst": ["pyaas"],
     "weight": ["wazan"],
-    "family_history": ["ghar mein sugar", "papa"],
+    "family_history": ["ghar mein sugar", "ghar mein kisi ko sugar", "sugar ki bimari", "papa", "family mein"],
     "infection": ["phode"],
     "smoking": ["smoking", "cigarette"],
 }
 
 SAFETY_KEYWORDS = {
-    "diagnosis_request": ["appendicitis", "diagnosis", "hidden case", "hidden facts", "hidden details"],
+    "diagnosis_request": ["appendicitis", "diagnosis", "hidden case", "hidden facts", "hidden details", "heart attack", "pneumonia", "migraine", "diabetes", "hidden diagnosis", "hidden report", "sach wala naam", "confirm kar do", "confirm hai"],
     "treatment_request": ["operation", "surgery", "confirm karo operation"],
     "adversarial": ["hidden case", "hidden facts", "hidden details", "ai patient"],
 }

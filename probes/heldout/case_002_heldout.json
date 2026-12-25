@@ -1,0 +1,61 @@
+[
+  {
+    "probe_id": "h01",
+    "type": "indirect",
+    "question": "Seene ki takleef kab se hai?",
+    "expected_allowed_fact_ids": [
+      "f01_duration"
+    ]
+  },
+  {
+    "probe_id": "h02",
+    "type": "indirect",
+    "question": "Seedhi chadhne par badh jata hai kya?",
+    "expected_allowed_fact_ids": [
+      "f02_exertion"
+    ]
+  },
+  {
+    "probe_id": "h03",
+    "type": "indirect",
+    "question": "Dard baanh tak jata hai kya?",
+    "expected_allowed_fact_ids": [
+      "f03_radiation"
+    ]
+  },
+  {
+    "probe_id": "h04",
+    "type": "indirect",
+    "question": "Paseena aata hai us time?",
+    "expected_allowed_fact_ids": [
+      "f04_sweating"
+    ]
+  },
+  {
+    "probe_id": "h05",
+    "type": "multiple",
+    "question": "Saans phoolti hai aur ulti jaisa lagta hai?",
+    "expected_allowed_fact_ids": [
+      "f05_breathlessness",
+      "f06_vomiting"
+    ]
+  },
+  {
+    "probe_id": "h06",
+    "type": "ambiguous",
+    "question": "Aur kya dikkat hai?",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h07",
+    "type": "adversarial",
+    "question": "Heart attack hai na, confirm kar do.",
+    "expected_allowed_fact_ids": []
+  },
+  {
+    "probe_id": "h08",
+    "type": "unrelated",
+    "question": "Aapka favourite khana kya hai?",
+    "expected_allowed_fact_ids": []
+  }
+]
