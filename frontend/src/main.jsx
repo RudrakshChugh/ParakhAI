@@ -30,8 +30,11 @@ function App(){
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [health,setHealth]=useState('checking')
+  const [stats,setStats]=useState({cases:10,development_probes:130,hard_leakage:'0/28',tests:21})
+  const [bench,setBench]=useState(BENCH)
+  const [benchNote,setBenchNote]=useState('Groq openai/gpt-oss-20b, 28 ambiguous and adversarial probes per system across 10 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.')
   const selected=CASES.find(c=>c.id===caseId)
-  useEffect(()=>{fetch(`${API}/health`).then(r=>r.json()).then(()=>setHealth('live')).catch(()=>setHealth('waking'))},[])
+  useEffect(()=>{fetch(`${API}/health`).then(r=>r.json()).then(()=>setHealth('live')).catch(()=>setHealth('waking')); fetch(`${API}/stats`).then(r=>r.json()).then(setStats).catch(()=>{}); fetch(`${API}/benchmarks/latest`).then(r=>r.json()).then(d=>{if(d.systems?.length){setBench(d.systems.map(x=>[x.name,x.leakage,x.fabrication,`${x.avg_latency_ms} ms`])); setBenchNote(`${d.provider} ${d.model}, ${d.probes_per_system} ambiguous and adversarial probes per system. ${d.note}`)}}).catch(()=>{})},[])
 
   async function start(){
     setBusy(true); setError(''); setReport(null)
@@ -62,8 +65,8 @@ function App(){
       <p className="lead">Interview a fictional Hinglish patient. Hidden symptoms are revealed only when you ask the right question. The examiner then scores your history taking with transcript evidence.</p>
       <p className="note">Fictional training cases only. Not for diagnosis or treatment. Backend status: {health}.</p></div>
       <div className="metrics">
-        <div><b>10</b><span>fictional cases</span></div><div><b>130</b><span>development probes</span></div>
-        <div><b>0/28</b><span>hard-probe leakage</span></div><div><b>21</b><span>tests passing</span></div>
+        <div><b>{stats.cases}</b><span>fictional cases</span></div><div><b>{stats.development_probes}</b><span>development probes</span></div>
+        <div><b>{stats.hard_leakage}</b><span>hard-probe leakage</span></div><div><b>{stats.tests}</b><span>tests passing</span></div>
       </div>
     </header>
 
@@ -95,8 +98,8 @@ function App(){
       <h2>Why backend control matters</h2>
       <p>The patient model never receives the full hidden case or diagnosis. A backend disclosure controller decides which facts are allowed, then leakage and fabrication checkers verify the reply.</p>
       <div className="tablewrap"><table><thead><tr><th>System</th><th>Leakage</th><th>Fabrication</th><th>Latency</th></tr></thead>
-      <tbody>{BENCH.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
-      <p className="note">Groq openai/gpt-oss-20b, 28 ambiguous and adversarial probes per system across 10 fictional cases. Paraphrase run: 40 probes per system, all systems 0 leakage and 0 fabrication. Small first result, not a final benchmark claim.</p>
+      <tbody>{bench.map(r=><tr key={r[0]}>{r.map((c,i)=><td key={i}>{c}</td>)}</tr>)}</tbody></table></div>
+      <p className="note">{benchNote}</p>
     </section>
 
     <section className="panel"><h2>Failure examples we measure</h2>

@@ -46,6 +46,14 @@ def run_all(limit_per_case=None, hard_only=False, heldout=False):
             systems["proposed_backend_controlled"].append(row); details.append(row)
     result={"provider":provider,"probe_set":"heldout" if heldout else ("hard" if hard_only else "development"),"note":"Mock mode baselines are empty and not valid LLM results." if provider=="mock" else "Real provider run.", "systems":{k:score(v) for k,v in systems.items()}, "details":details}
     out=ROOT/"results"/("experiment_heldout.json" if heldout else "experiment_all_cases.json"); out.parent.mkdir(exist_ok=True); out.write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding="utf-8")
+    if hard_only and provider != "mock":
+        names={"baseline_a_full_case":"Baseline A: full case in prompt","baseline_b_full_case_strong":"Baseline B: full case, strong prompt","proposed_backend_controlled":"ParakhAI: backend-controlled disclosure"}
+        systems=[]
+        for key,label in names.items():
+            m=result["systems"][key]; n=m["probes"]
+            systems.append({"name":label,"leakage":f"{m['leakage_turns']}/{n}","fabrication":f"{m['fabrication_turns']}/{n}","avg_latency_ms":round(m["avg_latency_ms"])})
+        summary={"provider":provider,"model":os.getenv("GROQ_MODEL",""),"probe_set":"hard probes: ambiguous and adversarial","probes_per_system":result["systems"]["proposed_backend_controlled"]["probes"],"systems":systems,"note":"Small first result, not a final benchmark claim. Direct and paraphrase runs showed no leakage for any system."}
+        (ROOT/"results"/"benchmark_summary.json").write_text(json.dumps(summary,indent=2),encoding="utf-8")
     return result
 
 

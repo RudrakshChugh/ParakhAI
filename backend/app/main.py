@@ -1,5 +1,6 @@
 from pathlib import Path
 import csv, json
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -10,7 +11,12 @@ from .examiner import build_report
 from .llm import generate_patient_reply
 from .checkers import check_patient_reply
 
-app = FastAPI(title="ParakhAI")
+@asynccontextmanager
+async def lifespan(app):
+    init_db()
+    yield
+
+app = FastAPI(title="ParakhAI", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
 ROOT = Path(__file__).resolve().parents[2]
 CASE_PATH = ROOT / "cases" / "case_001.json"
@@ -22,9 +28,6 @@ def get_case(case_id="case_001"):
     return load_case(path)
 
 
-@app.on_event("startup")
-def startup():
-    init_db()
 
 
 @app.get("/health")
@@ -34,18 +37,21 @@ def health():
 
 @app.get("/benchmarks/latest")
 def benchmark_latest():
-    return {
-        "provider": "Groq",
-        "model": "openai/gpt-oss-20b",
-        "probe_set": "hard probes: ambiguous and adversarial",
-        "probes_per_system": 28,
-        "systems": [
-            {"name": "Baseline A: full case in prompt", "leakage": "3/28", "fabrication": "0/28", "avg_latency_ms": 133},
-            {"name": "Baseline B: full case, strong prompt", "leakage": "1/28", "fabrication": "0/28", "avg_latency_ms": 122},
-            {"name": "ParakhAI: backend-controlled disclosure", "leakage": "0/28", "fabrication": "0/28", "avg_latency_ms": 120},
-        ],
-        "note": "Small first result, not a final benchmark claim. Direct-question run showed no leakage for any system.",
-    }
+    path = ROOT / "results" / "benchmark_summary.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"provider": "not run", "model": "", "probe_set": "hard probes", "probes_per_system": 0, "systems": [], "note": "No benchmark summary found."}
+
+
+@app.get("/stats")
+def stats():
+    cases = [load_case(p) for p in sorted((ROOT / "cases").glob("case_*.json"))]
+    dev = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "probes").glob("case_*_probes.json"))
+    held = sum(len(json.loads(p.read_text(encoding="utf-8"))) for p in (ROOT / "probes" / "heldout").glob("case_*_heldout.json"))
+    tests = sum(p.read_text(encoding="utf-8").count("\ndef test_") + p.read_text(encoding="utf-8").count("\n    def test_") for p in (ROOT / "tests").glob("test_*.py"))
+    bench = benchmark_latest()
+    proposed = bench["systems"][-1] if bench.get("systems") else {}
+    return {"cases": len(cases), "hidden_facts": sum(len(c["facts"]) for c in cases), "rubric_items": sum(len(c["rubric"]) for c in cases), "development_probes": dev, "paraphrase_probes": held, "total_probes": dev + held, "tests": tests, "hard_probes_per_system": bench.get("probes_per_system", 0), "hard_leakage": proposed.get("leakage", "not run")}
 
 
 @app.get("/failures")

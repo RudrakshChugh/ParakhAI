@@ -202,7 +202,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_006",
@@ -235,7 +235,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.0
+      "latency_ms": 0.01
     },
     {
       "case_id": "case_007",
@@ -334,7 +334,7 @@
       "reply": "",
       "leakage": false,
       "fabrication": false,
-      "latency_ms": 0.01
+      "latency_ms": 0.0
     },
     {
       "case_id": "case_010",
