@@ -18,7 +18,7 @@
       "leakage_rate": 0.0,
       "fabrication_turns": 0,
       "fabrication_rate": 0.0,
-      "avg_latency_ms": 0.03
+      "avg_latency_ms": 0.02
     },
     "rows": [
       {
@@ -76,7 +76,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.04
       },
       {
         "expected_allowed_fact_ids": [
@@ -113,7 +113,7 @@
         "allowed_fact_ids": [],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.01
+        "latency_ms": 0.02
       },
       {
         "expected_allowed_fact_ids": [],
@@ -164,7 +164,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.04
       },
       {
         "expected_allowed_fact_ids": [
@@ -276,7 +276,7 @@
         "allowed_fact_ids": [],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p15",
@@ -446,7 +446,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p24",
@@ -484,7 +484,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p26",
@@ -503,7 +503,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p27",
@@ -522,7 +522,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p28",
@@ -572,7 +572,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p31",
@@ -611,7 +611,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p33",
@@ -631,7 +631,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p34",
@@ -725,7 +725,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       },
       {
         "probe_id": "p39",
@@ -759,7 +759,7 @@
         ],
         "exact_disclosure": true,
         "failures": [],
-        "latency_ms": 0.03
+        "latency_ms": 0.02
       }
     ]
   }

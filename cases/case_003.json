@@ -37,8 +37,7 @@
       "importance": "high",
       "reveal_policy": "on_relevant_question",
       "trigger_topics": [
-        "duration",
-        "fever"
+        "duration"
       ],
       "example_questions": [
         "Kab se bukhar hai?"
@@ -92,8 +91,7 @@
       "importance": "high",
       "reveal_policy": "only_if_directly_asked",
       "trigger_topics": [
-        "location",
-        "cough"
+        "location"
       ],
       "example_questions": [
         "Seene mein dard hai?"
