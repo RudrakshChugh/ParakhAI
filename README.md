@@ -13,3 +13,18 @@ Phase 0 specification and one-case controller foundation. No clinical validation
 - probes: controller test questions with expected topics and allowed fact IDs
 - backend: FastAPI backend
 - tests: controller and API tests
+
+## Architecture
+React screen -> FastAPI backend -> disclosure controller -> patient provider -> leakage/fabrication checkers -> SQLite audit log -> examiner report.
+
+## Verified so far
+- One fictional case, 12 hidden facts, 7 rubric items.
+- 40 controller probes: direct, indirect, ambiguous, multiple, adversarial, negation, unrelated.
+- Mock mode exact disclosure: 40/40, leakage turns 0, fabrication turns 0.
+- Baselines require real LLM provider and are marked not_run in mock mode.
+
+## Run locally
+Backend: `uvicorn backend.app.main:app --reload --port 8000`
+Frontend: `cd frontend && npm install && npm run dev`
+Tests: `python -m pytest tests -q -s`
+Experiment: `python scripts/run_experiment.py`

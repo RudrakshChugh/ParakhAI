@@ -1,5 +1,6 @@
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 
 from .controller import allowed_facts, load_case
 from .db import add_message, connect, create_session, init_db, record_disclosure, revealed_fact_ids
@@ -8,6 +9,7 @@ from .llm import generate_patient_reply
 from .checkers import check_patient_reply
 
 app = FastAPI(title="ParakhAI")
+app.add_middleware(CORSMiddleware, allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"], allow_methods=["*"], allow_headers=["*"])
 CASE_PATH = Path(__file__).resolve().parents[2] / "cases" / "case_001.json"
 
 

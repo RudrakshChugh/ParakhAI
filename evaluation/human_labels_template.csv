@@ -1,0 +1,3 @@
+transcript_id,case_id,rubric_id,human_covered,examiner_covered,evidence_message_ids,notes
+example_001,case_001,r01_duration,yes,yes,m1,Duration asked clearly
+example_001,case_001,r03_fever,no,no,,Fever not asked

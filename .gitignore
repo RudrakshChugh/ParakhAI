@@ -4,3 +4,8 @@ __pycache__/
 .env
 *.db
 .pytest_cache/
+
+node_modules/
+frontend/dist/
+frontend/package-lock.json
+parakhai.db
